@@ -403,3 +403,14 @@ footer small { display: block; margin-top: 12px; color: var(--gray); font-size: 
 
 /* 12/2 本人「折り返し」：02 の説明は1文を1行で（PC）。幅が足りないときは句ごとに折り返す */
 @media (min-width: 960px) { #what .head p, #what .sec-lead { max-width: none; } }
+
+/* 12/2 本人：最初の画面の「沖縄の市場を、手のひらに。」の横に、手のひらの鳥のロゴを大きく */
+.hero .intro { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: 20px; }
+.hero .intro .copy { grid-column: 1; grid-row: 1; }
+.hero .intro .mast { grid-column: 1 / -1; grid-row: 2; }
+.hero .intro .hand-logo { grid-column: 2; grid-row: 1; width: clamp(104px, 30vw, 150px); height: auto; display: block; }
+@media (min-width: 960px) {
+  .hero .intro { column-gap: 28px; }
+  .hero .intro .mast { grid-column: 1; }
+  .hero .intro .hand-logo { grid-row: 1 / span 2; width: clamp(170px, 14vw, 250px); }
+}
