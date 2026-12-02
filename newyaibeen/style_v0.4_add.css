@@ -39,7 +39,7 @@
   .toc { border-top: 1px solid var(--ink); }
   /* 05 申込みの流れ：v0.4 は右の列がせまいので、ボタンは流れの下に置く */
   .flow-row { display: block; }
-  .flow-row .steps { max-width: 880px; margin-bottom: 32px; }
+  .flow-row .steps { max-width: 640px; margin-bottom: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); } /* 12/2 本人「矢印長い」：2つなので2列に */
   .flow-cta { max-width: 440px; }
   .flow-cta .btn-xl { width: 100%; }
 }

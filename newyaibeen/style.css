@@ -400,3 +400,6 @@ footer small { display: block; margin-top: 12px; color: var(--gray); font-size: 
 .price .free { font-family: "Gloria Hallelujah", var(--jp); font-weight: 400; color: var(--mark); font-size: 21vw; line-height: 1.05; display: inline-block; white-space: nowrap; transform: rotate(-6deg); transform-origin: 0 100%; margin: .04em 0 .04em; }
 .price .free-yen { font-family: var(--en); font-style: italic; font-weight: 600; font-size: 16px; line-height: 1.2; padding-bottom: .6em; white-space: nowrap; }
 @media (min-width: 960px) { .price .free { font-size: 8vw; } .price .free-yen { font-size: 24px; } }
+
+/* 12/2 本人「折り返し」：02 の説明は1文を1行で（PC）。幅が足りないときは句ごとに折り返す */
+@media (min-width: 960px) { #what .head p, #what .sec-lead { max-width: none; } }
