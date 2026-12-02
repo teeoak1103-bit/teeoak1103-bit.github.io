@@ -20,7 +20,8 @@
 <link rel="stylesheet" href="style_v0.4_add.css?v=9c8d99ac">
 <style>
 /* 01 ZINEの種類：5冊を楕円の上で回す（gate_editions.py。12/2） */
-#editions { position: relative; overflow: hidden; }
+#editions { position: relative; overflow: hidden; isolation: isolate; } /* isolation：回る表紙や矢印が、上の帯（ヘッダー）の上に重ならないように */
+@supports (overflow: clip) { #editions { overflow: clip; } } /* 12/2 本人：01 の見出しもほかと同じく画面についてくるように（hidden だと sticky が効かない） */
 .gates { margin-top: 8px; }
 .gates { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .gates button { flex: 0 0 calc((100% - 16px) / 3); display: flex; justify-content: center; align-items: center; height: 44px; padding: 0 6px;
