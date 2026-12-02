@@ -3,90 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>new yai been｜沖縄の商いに、知るを届ける月刊ZINE</title>
-<meta name="description" content="沖縄の市場の数字と、国・県・市町村の制度の締切を、業種ごとに毎月1冊に。月980円（税込）、2冊目から半額。">
+<title>new yai been｜沖縄の市場と制度がわかる、業種別の月刊ZINE</title>
+<meta name="description" content="沖縄の市場の数字と、国・県・市町村の制度を、業種ごとに毎月1冊に。毎月8日、無料でお届けします。">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta property="og:title" content="new yai been｜沖縄の商いに、知るを届ける月刊ZINE">
-<meta property="og:description" content="沖縄の市場の数字と、国・県・市町村の制度の締切を、業種ごとに毎月1冊に。月980円（税込）、2冊目から半額。">
+<meta property="og:title" content="new yai been｜沖縄の市場と制度がわかる、業種別の月刊ZINE">
+<meta property="og:description" content="沖縄の市場の数字と、国・県・市町村の制度を、業種ごとに毎月1冊に。毎月8日、無料でお届けします。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://onex-ri.jp/newyaibeen/img/og.png">
 <meta property="og:url" content="https://onex-ri.jp/newyaibeen/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Inter+Tight:wght@500;600&family=Noto+Sans+JP:wght@500;700;900&family=Red+Hat+Display:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6a386a28">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Gloria+Hallelujah&family=Inter+Tight:ital,wght@0,500;0,600;1,600&family=Noto+Sans+JP:wght@500;700;900&family=Red+Hat+Display:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=cf7ffc47">
 <link rel="stylesheet" href="style_v0.4_add.css?v=626b12b6">
 <style>
-/* 01 ZINEの種類：8つの入口から選ぶ（gate_editions.py。11/18） */
+/* 01 ZINEの種類：5冊を楕円の上で回す（gate_editions.py。12/2） */
 #editions { position: relative; overflow: hidden; }
-.pickhead { display: grid; grid-template-columns: minmax(0, 1fr) 84px; column-gap: 12px; align-items: start; }
-.pickhead .ask { grid-column: 1; margin: 0; font-size: var(--fs-h3); font-weight: 900; line-height: 1.4; }
-.pickhead .spot { grid-column: 2; grid-row: 1; width: 84px; aspect-ratio: 992 / 1404; margin-bottom: 8px; }
-.gates { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-@media (min-width: 768px) {
-  .pickhead { grid-template-columns: minmax(0, 1fr) 150px; column-gap: 40px; }
-  .pickhead .spot { grid-row: 1 / span 2; width: 150px; margin: 0; }
-  .gates { grid-column: 1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
-}
-.gates button { display: flex; justify-content: center; align-items: center; height: 44px; padding: 0 8px; border: 1px solid var(--ink); border-radius: 22px; background: transparent; color: var(--ink);
+.gates { margin-top: 8px; }
+.gates { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.gates button { flex: 0 0 calc((100% - 16px) / 3); display: flex; justify-content: center; align-items: center; height: 44px; padding: 0 6px;
+  border: 1px solid var(--ink); border-radius: 22px; background: transparent; color: var(--ink);
   font-family: var(--jp); font-weight: 700; font-size: 15px; letter-spacing: .02em; cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease); }
-.gates button i { font-style: normal; font-weight: 500; }
 .gates button:hover { background: #D3D6D8; }
 .gates button.on { background: var(--ink); color: var(--bg); }
-@media (min-width: 768px) { .gates button { height: 48px; border-radius: 24px; font-size: 16px; } }
+@media (min-width: 768px) { .gates { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; } .gates button { height: 48px; border-radius: 24px; font-size: 16px; } }
 
-.table { position: relative; height: 340px; margin-top: 16px; transition: height .4s var(--ease); }
-@media (min-width: 768px) { .table { height: 540px; margin-top: 0; } }
-@media (min-width: 960px) { .deal .info { padding-top: var(--cardtop, 20px); } .deal { display: grid; grid-template-columns: 280px minmax(0, 1fr); column-gap: 32px; align-items: start; margin-top: 28px; } .deal .info { margin-top: 0; } }
-/* 3×5 の棚（PC だけ）。スマホは見出しの横の山 */
-.shelf15 { display: none; }
+.deal { margin-top: 20px; }
+.info { min-height: 132px; }
+.info p { margin: 0; transition: opacity .2s var(--ease); }
+.info.swap p { opacity: 0; }
+.info .nm { font-family: var(--en); font-weight: 600; font-size: 30px; line-height: 1.3; }
+.info .ds { margin-top: 4px; font-size: 16px; line-height: 1.7; }
+.info .sm a { display: inline-block; margin-top: 8px; font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); }
+
+.ring { --w: 210px; position: relative; height: calc(var(--w) * 1.4153 + 28px); margin-top: 12px; touch-action: pan-y; user-select: none; outline: none; cursor: grab; }
+.ring.drag { cursor: grabbing; }
+.ring .card { position: absolute; left: 50%; bottom: 14px; width: var(--w); margin-left: calc(var(--w) / -2); transform-origin: 50% 100%; will-change: transform; }
+.ring.anim .card { transition: transform .6s cubic-bezier(.2, .85, .25, 1), filter .6s; }
+.ring .card img { width: 100%; height: auto; aspect-ratio: 992 / 1404; display: block; -webkit-user-drag: none; box-shadow: 0 0 0 .5px #00000026, 1px 1px 2px #0000002e; }
+.ring .card.front img { box-shadow: 8px 12px 28px #00000055; }
+.ring .rp { position: absolute; top: 50%; z-index: 200; width: 44px; height: 44px; margin-top: -22px; border: 0; border-radius: 22px; background: var(--ink); color: var(--bg); font-size: 18px; cursor: pointer; box-shadow: 0 2px 10px #0000004d; }
+.ring .prev { left: 0; } .ring .next { right: 0; }
+@media (min-width: 768px) { .ring { --w: 340px; } .info .nm { font-size: 40px; } .info .ds { font-size: 18px; } }
 @media (min-width: 960px) {
-  .shelf15 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; margin-top: 28px; max-width: 270px; }
-  .shelf15 i { display: block; aspect-ratio: 992 / 1404; }
-  section.block#editions .head { position: relative; top: auto; }   /* 左の列が画面についてくると、棚の札とずれるので止める */
-  .pickhead { grid-template-columns: minmax(0, 1fr); }
-  .pickhead .spot { display: none; }
-  .gates { grid-column: 1; }
+  .deal { display: grid; grid-template-columns: 260px minmax(0, 1fr); column-gap: 24px; align-items: center; margin-top: 28px; }
+  .ring { margin-top: 0; }
+  .ring .rp { width: 48px; height: 48px; margin-top: -24px; border-radius: 24px; }
 }
-.cards { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 5; }
-.card { --w: 210px; position: absolute; left: 0; top: 0; width: var(--w); transform-origin: 0 0;
-  transition: transform .6s cubic-bezier(.2, .85, .25, 1); cursor: pointer; will-change: transform; }
-@media (min-width: 768px) { .card { --w: 340px; } }
-.card img, .card .ph { width: 100%; aspect-ratio: 992 / 1404; height: auto; display: block; user-select: none; -webkit-user-drag: none;
-  box-shadow: 0 0 0 .5px #00000026, 1px 1px 2px #0000002e; }
-.card .ph { display: flex; flex-direction: column; justify-content: space-between; background: var(--paper); padding: 10% 9%; box-sizing: border-box; }
-.card .ph .pt { font-family: var(--rh); font-weight: 900; font-size: calc(var(--w) * .085); letter-spacing: -.03em; }
-.card .ph .pf { font-weight: 900; font-size: calc(var(--w) * .11); }
-.card .ph .pm { font-size: calc(var(--w) * .055); color: var(--gray); line-height: 1.6; }
-.card.dealt img, .card.dealt .ph { box-shadow: 8px 12px 28px #00000055; transition: box-shadow .4s; }
-
-.info { margin-top: 8px; min-height: 120px; }
-.info .grp { margin: 0; font-size: 30px; font-weight: 900; line-height: 1.25; color: var(--ink); letter-spacing: .02em; }
-.info .eds { list-style: none; margin: 16px 0 0; padding: 0; transition: opacity .2s var(--ease); }
-.info.swap .eds, .info.swap .grp { opacity: 0; }
-.info .grp { transition: opacity .2s var(--ease); }
-.info .eds li { padding: 10px 0; border-top: 1px solid #A1A6AA80; }
-.info .eds li:last-child { border-bottom: 1px solid #A1A6AA80; }
-.info .eds b { display: block; font-family: var(--en); font-weight: 600; font-size: 22px; line-height: 1.35; }
-.info .eds span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.6; color: var(--ink); }
-.info .eds a { display: inline-block; margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); }
-.info .eds.one li { border: 0; padding: 0; }
-.info .eds.one b { font-size: 30px; }
-.info .eds.one span { font-size: 18px; }
-@media (min-width: 768px) { .info .grp { font-size: 44px; } .info .eds b { font-size: 24px; } .info .eds.one b { font-size: 40px; } .info .eds.one span { font-size: 20px; } }
-.card.dealt { cursor: default; }
-.miss { margin: 12px 0 0; padding-top: 14px; border-top: 1px solid var(--lgray); font-size: var(--fs-small); color: var(--gray); }
+.miss { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--lgray); font-size: var(--fs-small); color: var(--gray); }
 .miss a { color: var(--ink); font-weight: 700; }
-@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ring.anim .card { transition: none; } }
 </style>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://onex-ri.jp/newyaibeen/">
 </head>
 <body>
 
-<div class="ann"><div class="wrap">26年12月8日創刊。<a href="#sample">見本号はこちら →</a></div></div>
+<div class="ann"><div class="wrap">12月8日創刊。<a href="#flow">沖縄の市場ZINE、無料で届きます →</a></div></div>
 
 <header class="top">
   <div class="wrap">
@@ -95,39 +70,38 @@
       <a href="#editions">種類</a>
       <a href="#what">コンテンツ</a>
       <a href="#sample">見本号</a>
-      <a href="#price">料金</a>
+      <a href="#flow">定期購読</a>
       <a href="#faq">よくある質問</a>
       <a href="sponsor.html">スポンサーについて</a>
     </nav>
-    <a class="cta-s" href="#price"><span class="cta-l">定期購読の</span>申し込み</a>
+    <a class="cta-s" href="#flow"><span class="cta-l">無料で</span>定期購読する</a>
   </div>
 </header>
 
 <section class="hero">
   <div class="wrap">
     <div class="intro">
-      <p class="copy">忙しい沖縄の経営者へ、<br>朗報です。</p>
+      <p class="copy">沖縄の市場を、<br>手のひらに。</p>
       <div class="mast">
         <p class="eyebrow">沖縄の商いに、知るを届ける。</p>
         <h1 class="title"><img src="img/title_new-yai-been.svg" width="582" height="108" alt="new yai been"></h1>
         <p class="yomi">にゅーやいびん</p>
       </div>
     </div>
-    <div class="price" aria-label="月額980円（税込）">
-      <p class="lab">月額（税込）</p>
-      <p class="fig"><span class="n">980</span><span class="yen">円</span></p>
+    <div class="price" aria-label="free!! free web magazine（無料）">
+      <p class="fig free-fig"><span class="free">free!!</span><span class="free-yen">free web magazine</span></p>
     </div>
     <figure class="visual">
-      <img src="img/vol00_cafe_cover.jpg" width="992" height="1403" alt="new yai been 2026年11月号 Vol.00 for カフェ の表紙。特集は「沖縄の時給が変わる。12月2日から。」">
+      <img src="img/vol01_inshoku_cover.jpg" width="992" height="1404" alt="new yai been 2026年12月号 Vol.01 for 飲食店 の表紙">
     </figure>
     <div class="bottom">
       <div class="ident">
-        <p class="zline"><b>月刊ZINE</b>沖縄の市場と数字でゆんたく。</p>
+        <p class="zline"><b>月刊ZINE</b>沖縄の市場と数字でゆんたく！</p>
       </div>
-      <p class="lead">データの集計や調べものまで、<span class="nw">手がまわらない。</span><br>そんな経営者のために、業種に関わる<span class="nw">沖縄の数字と、</span><br><span class="nw">国・県・市町村</span>の制度やセミナーの情報を、<span class="nw">毎月1冊に</span><span class="nw">まとめて届けます。</span><br>メールで届いて、<span class="nw">ZINE のような手軽さを。</span></p>
+      <p class="lead"><span class="nw">沖縄の市場と制度がわかる、</span><span class="nw">業種別の月刊ZINE</span><span class="nw">「にゅーやいびん」。</span><br><span class="nw">起業の一歩を踏み出すあなたへ、</span><span class="nw">数字と情報でエールを。</span><br><span class="nw">毎月8日、</span><span class="nw">手元へ無料でお届けします。</span><br><b class="nw">知るを味方に、事業を前へ！</b></p>
       <div class="act">
-        <a class="btn" href="#flow">定期購読の申し込み</a>
-        <p><a href="#sample">まずは、見本号を試し読み →</a></p>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScJcfJL_RmDAkXMWjGrurTND27liX8FckBj_-sSmRmFmmdtSw/viewform" target="_blank" rel="noopener">無料で定期購読する</a>
+        <p><a href="#sample">見本号を読む →</a></p>
       </div>
     </div>
   </div>
@@ -135,28 +109,25 @@
 
 <section class="block band" id="editions">
   <div class="wrap">
-    <div class="head"><div class="stick"><h2><span class="no">01</span>ZINEの種類</h2><div class="shelf15" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="head"><div class="stick"><h2><span class="no">01</span>ZINEの種類</h2></div></div>
     <div class="body">
-      <div class="pickhead">
-        <p class="ask">あなたのお仕事を、<span class="nw">お選びください。</span></p>
-        <div class="spot" aria-hidden="true"></div>
-        <div class="gates" role="group" aria-label="お仕事を選ぶ"><button type="button" data-g="0" class="on" aria-pressed="true">営業職<i>（1）</i></button><button type="button" data-g="1" aria-pressed="false">飲食店<i>（3）</i></button><button type="button" data-g="2" aria-pressed="false">観光・宿泊<i>（2）</i></button><button type="button" data-g="3" aria-pressed="false">美容・健康<i>（4）</i></button><button type="button" data-g="4" aria-pressed="false">福祉・教育<i>（2）</i></button><button type="button" data-g="5" aria-pressed="false">建設業<i>（1）</i></button><button type="button" data-g="6" aria-pressed="false">IT<i>（1）</i></button><button type="button" data-g="7" aria-pressed="false">個人事業<i>（1）</i></button></div>
-      </div>
+      <div class="gates" role="group" aria-label="版を選ぶ"><button type="button" data-i="0" aria-pressed="true" class="on">営業職</button><button type="button" data-i="1" aria-pressed="false">飲食店</button><button type="button" data-i="2" aria-pressed="false">美容・健康</button><button type="button" data-i="3" aria-pressed="false">建設業</button><button type="button" data-i="4" aria-pressed="false">個人事業</button></div>
       <div class="deal">
-        <div class="info" aria-live="polite"><p class="grp"></p><ul class="eds"></ul></div>
-        <div class="table"></div>
+        <div class="info" aria-live="polite"><p class="nm"></p><p class="ds"></p><p class="sm"></p></div>
+        <div class="ring" tabindex="0" aria-label="版の表紙。左右に回せます"><div class="card" data-i="0" data-n="for 営業職" data-d="あなただから、と選ばれる営業パーソンのために。全業種の今月の数字と話のきっかけを1冊に" data-s="sample/vol00_eigyo.html"><img src="img/vol01_eigyo_cover.jpg" width="992" height="1404" alt="for 営業職 2026年12月号の表紙" draggable="false"></div><div class="card" data-i="1" data-n="for 飲食店" data-d="お店を開く前に、沖縄の飲食店の数字を。カフェ・居酒屋" data-s="sample/vol00_cafe.html"><img src="img/vol01_inshoku_cover.jpg" width="992" height="1404" alt="for 飲食店 2026年12月号の表紙" draggable="false"></div><div class="card" data-i="2" data-n="for 美容・健康" data-d="選ばれるお店づくりを、沖縄の美容・健康の数字から。美容室・サロン・フィットネス" data-s=""><img src="img/vol01_biyou_cover.jpg" width="992" height="1404" alt="for 美容・健康 2026年12月号の表紙" draggable="false"></div><div class="card" data-i="3" data-n="for 建設業" data-d="沖縄の建設業の、人と材料と制度の今月の動き。建設・リフォーム" data-s=""><img src="img/vol01_kensetsu_cover.jpg" width="992" height="1404" alt="for 建設業 2026年12月号の表紙" draggable="false"></div><div class="card" data-i="4" data-n="for フリーランス" data-d="ひとりで事業をする人に、沖縄の市場の数字を毎月。個人事業・フリーランス" data-s=""><img src="img/vol01_freelance_cover.jpg" width="992" height="1404" alt="for フリーランス 2026年12月号の表紙" draggable="false"></div>
+          <button type="button" class="rp prev" aria-label="前の版へ">←</button><button type="button" class="rp next" aria-label="次の版へ">→</button>
+        </div>
       </div>
-      <p class="miss">業種をまたいで読むなら、全業種をまとめた <a href="#" data-goto="0">for 営業職</a>。<span class="nw">新しい業種のご希望は、</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSfzzQALPMLMif_6Ae6ZZeHYJS2Xz97iLXHHQRvFEMeT5nF1wg/viewform" target="_blank" rel="noopener">お問い合わせ</a>から。</p>
+      <p class="miss">業種をまたいで読むなら、全業種の数字をまとめた <a href="#" data-goto="0">for 営業職</a>。<span class="nw">読みたい業種のご希望は、</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSfzzQALPMLMif_6Ae6ZZeHYJS2Xz97iLXHHQRvFEMeT5nF1wg/viewform" target="_blank" rel="noopener">お問い合わせ</a>から。</p>
     </div>
   </div>
-  <div class="cards"><div class="card" data-g="0" data-n="for 営業職" data-d="あなただから、と選ばれる営業パーソンのために。全業種の今月の数字と話題を1冊に" data-s="sample/vol00_eigyo.html"><img src="img/vol00_eigyo_cover.jpg" width="992" height="1404" alt="for 営業職 の表紙" draggable="false"></div><div class="card" data-g="1" data-n="for カフェ" data-d="カフェ・喫茶店・パン屋さん・ケーキ屋さん" data-s="sample/vol00_cafe.html"><img src="img/vol00_cafe_cover.jpg" width="992" height="1404" alt="for カフェ の表紙" draggable="false"></div><div class="card" data-g="1" data-n="for 居酒屋" data-d="居酒屋・バー・スナック" data-s=""><img src="img/vol00_izakaya_cover.jpg" width="992" height="1404" alt="for 居酒屋 の表紙" draggable="false"></div><div class="card" data-g="1" data-n="for 沖縄そば・ラーメン" data-d="沖縄そば・ラーメン・食堂・弁当" data-s=""><img src="img/vol00_soba_cover.jpg" width="992" height="1404" alt="for 沖縄そば・ラーメン の表紙" draggable="false"></div><div class="card" data-g="2" data-n="for 宿泊施設" data-d="ホテル・民宿・ゲストハウス・民泊" data-s=""><img src="img/vol00_yado_cover.jpg" width="992" height="1404" alt="for 宿泊施設 の表紙" draggable="false"></div><div class="card" data-g="2" data-n="for 土産・特産品" data-d="土産店・特産品・泡盛" data-s=""><img src="img/vol00_miyage_cover.jpg" width="992" height="1404" alt="for 土産・特産品 の表紙" draggable="false"></div><div class="card" data-g="3" data-n="for 美容室" data-d="美容室・理容室・まつげエクステ" data-s=""><img src="img/vol00_biyoushitsu_cover.jpg" width="992" height="1404" alt="for 美容室 の表紙" draggable="false"></div><div class="card" data-g="3" data-n="for サロン" data-d="ネイル・エステ・脱毛・リラクゼーション" data-s=""><img src="img/vol00_salon_cover.jpg" width="992" height="1404" alt="for サロン の表紙" draggable="false"></div><div class="card" data-g="3" data-n="for 整骨院・鍼灸院" data-d="整骨院・接骨院・鍼灸院・マッサージ・訪問" data-s=""><img src="img/vol00_chiryoin_cover.jpg" width="992" height="1404" alt="for 整骨院・鍼灸院 の表紙" draggable="false"></div><div class="card" data-g="3" data-n="for フィットネス" data-d="ジム・パーソナル・ヨガ・ピラティス" data-s=""><img src="img/vol00_gym_cover.jpg" width="992" height="1404" alt="for フィットネス の表紙" draggable="false"></div><div class="card" data-g="4" data-n="for 介護・福祉" data-d="訪問介護・デイサービス・障がい福祉・保育" data-s=""><img src="img/vol00_kaigo_cover.jpg" width="992" height="1404" alt="for 介護・福祉 の表紙" draggable="false"></div><div class="card" data-g="4" data-n="for 教室・スクール" data-d="学習塾・音楽・ダンス・スポーツ・英会話" data-s=""><img src="img/vol00_kyoushitsu_cover.jpg" width="992" height="1404" alt="for 教室・スクール の表紙" draggable="false"></div><div class="card" data-g="5" data-n="for 建設・リフォーム" data-d="建設会社・工務店・リフォーム・塗装・防水・設備" data-s=""><img src="img/vol00_reform_cover.jpg" width="992" height="1404" alt="for 建設・リフォーム の表紙" draggable="false"></div><div class="card" data-g="6" data-n="for IT・Web" data-d="システム開発・Web制作・Webマーケティング" data-s=""><img src="img/vol00_it_cover.jpg" width="992" height="1404" alt="for IT・Web の表紙" draggable="false"></div><div class="card" data-g="7" data-n="for フリーランス" data-d="個人事業主・ひとりで仕事をする人（業種は問わない）" data-s=""><img src="img/vol00_freelance_cover.jpg" width="992" height="1404" alt="for フリーランス の表紙" draggable="false"></div></div>
 </section>
 
 <section class="block" id="what">
   <div class="wrap">
     <div class="head"><div class="stick"><h2><span class="no">02</span>コンテンツ</h2></div></div>
     <div class="body">
-      <p class="sec-lead">11月号（見本）の中身です。<br class="pc">特集のテーマやページの数は、号ごとに変わります。<br class="pc">どのページも、国や県などが公開している数字と情報でつくられています。</p>
+      <p class="sec-lead">11月号（見本）の中身です。<br class="pc">特集のテーマやページの数は、号ごとに変わります。<br class="pc">どのページも、国や県などが公開している数字と情報でつくられています。<br>長く経営を続けている方には、沖縄の市場の動きと新しい制度を、毎月まとめて確かめられる1冊としてお使いいただけます。</p>
     <ol class="toc">
       <li><span class="n">—</span><b>見逃せない3TOPICS</b><span>この号でいちばん大事な日付を3つ、最初のページに。</span></li>
       <li><span class="n">01</span><b>特集</b><span>今月いちばん大事な話を、業界の目線で1つ。11月号は「沖縄の時給が変わる。12月2日から。」</span></li>
@@ -175,18 +146,18 @@
   <div class="wrap">
     <div class="head"><div class="stick"><h2><span class="no">03</span>見本号</h2></div></div>
     <div class="body">
-      <p class="sec-lead">沖縄のお店と会社に届ける、新しいカタチのメディア。<br class="pc">ZINE スタイルの<span class="nw">「<img class="nyb-i" src="img/title_new-yai-been.svg" width="582" height="108" alt="new yai been">」。</span><br><small class="smp-note">2026年11月号（Vol.00）は創刊前の見本です。ページを押すと、大きく表示します。</small></p>
+      <p class="sec-lead">沖縄のお店と会社に届ける、新しいカタチのビジネスメディア。<br class="pc">ZINE スタイルの<span class="nw">「<img class="nyb-i" src="img/title_new-yai-been.svg" width="582" height="108" alt="new yai been">」。</span><br><small class="smp-note">2026年11月号（Vol.00）は創刊前の見本です。ページを押すと、大きく表示します。</small></p>
     <div class="smp-tabs" role="tablist" aria-label="見本号の版">
       <span class="lb2">見本号は2冊</span>
-      <button type="button" role="tab" id="smp-t-cafe" aria-controls="smp-cafe" aria-selected="true">for カフェ<small>全12ページ</small></button>
+      <button type="button" role="tab" id="smp-t-cafe" aria-controls="smp-cafe" aria-selected="true">for 飲食店<small>カフェの号</small></button>
       <button type="button" role="tab" id="smp-t-eigyo" aria-controls="smp-eigyo" aria-selected="false">for 営業職<small>抜粋版・10ページ</small></button>
     </div>
     <div class="smp-set" id="smp-cafe" role="tabpanel" aria-labelledby="smp-t-cafe">
     <a class="try" href="sample/vol00_cafe.html" data-sp="sample/vol00_cafe.html" data-pdf="sample/new_yai_been_vol00_cafe.pdf">
       <span class="fan" aria-hidden="true"><img src="img/vol00_cafe_p01.jpg" alt="" width="992" height="1404" loading="lazy"><img src="img/vol00_cafe_p3t.jpg" alt="" width="992" height="1404" loading="lazy"><img src="img/vol00_cafe_cover.jpg" alt="" width="992" height="1403" loading="lazy"></span>
       <span class="txt">
-        <span class="kick">for カフェ　2026年11月号　Vol.00</span>
-        <span class="h"><span class="nw">まずは、見本号で</span><br><span class="nw">試し読み！</span></span>
+        <span class="kick">for 飲食店（カフェの号）　2026年11月号　Vol.00</span>
+        <span class="h"><span class="nw">まずは、</span><br><span class="nw">見本号から。</span></span>
         <span class="p">表紙から最後のページまで、全12ページをそのまま公開しています。登録は不要です。</span>
         <span class="go">見本号を読む<span class="ar">→</span></span>
         <span class="meta">スマホでもパソコンでも読めます（パソコンは PDF・約6MB）</span>
@@ -204,7 +175,7 @@
       <span class="fan" aria-hidden="true"><img src="img/vol00_eigyo_p05.jpg" alt="" width="992" height="1404" loading="lazy"><img src="img/vol00_eigyo_p3t.jpg" alt="" width="992" height="1404" loading="lazy"><img src="img/vol00_eigyo_cover.jpg" alt="" width="992" height="1403" loading="lazy"></span>
       <span class="txt">
         <span class="kick">for 営業職　2026年11月号　Vol.00（抜粋版）</span>
-        <span class="h"><span class="nw">まずは、見本号で</span><br><span class="nw">試し読み！</span></span>
+        <span class="h"><span class="nw">まずは、</span><br><span class="nw">見本号から。</span></span>
         <span class="p">いろいろな業種のお客さまと会う方のための版です。全業種の今月の数字と話のきっかけを、抜粋版の10ページで公開しています。登録は不要です。</span>
         <span class="go">見本号を読む<span class="ar">→</span></span>
         <span class="meta">スマホでもパソコンでも読めます（パソコンは PDF・約5MB）</span>
@@ -221,95 +192,19 @@
   </div>
 </section>
 
-<section class="block" id="price">
-  <div class="wrap">
-    <div class="head"><div class="stick"><h2><span class="no">04</span>料金</h2></div></div>
-    <div class="body">
-    <div class="tiers">
-      <div class="tier one">
-        <p class="tk">1冊</p>
-        <p class="tlab">月額（税込）</p>
-        <p class="tbig">980<span>円</span></p>
-        <p class="tc">好きな業種を1冊</p>
-      </div>
-      <div class="tier half">
-        <p class="tk">2冊目以降は<span class="toff">50<small>%</small> OFF</span></p>
-        <p class="tlab">1冊の月額（税込）</p>
-        <p class="tbig">490<span>円</span></p>
-        <p class="tc">業種をいくつでも追加OK！</p>
-      </div>
-      <div class="tier all">
-        <p class="tk">全ジャンル<span class="toff jp">上限なし</span></p>
-        <p class="tlab">月額（税込）</p>
-        <p class="tbig">4,980<span>円</span></p>
-        <p class="tc">上限なしで全ジャンル読み放題！<small>10冊以上読むなら、こちらがおトクです。</small></p>
-      </div>
-      <p class="tiers-note">金額は税込価格。1冊＝1つの版（業種ごとの14冊と for 営業職）です。</p>
-    </div>
-    <details class="sim">
-      <summary>買い方ごとの金額の詳細はこちら</summary>
-      <div class="simb">
-        <div class="simc">
-        <h3>自分で読む（1冊目 980円、2冊目から 490円、何冊でも 4,980円まで）</h3>
-        <table>
-          <thead><tr><th>選ぶ冊数</th><th>月払い</th><th>1年まとめ購入<small>（10か月分）</small></th></tr></thead>
-          <tbody>
-            <tr><td>1冊</td><td>980円</td><td>9,800円</td></tr>
-            <tr><td>2冊</td><td>1,470円</td><td>14,700円</td></tr>
-            <tr><td>3冊</td><td>1,960円</td><td>19,600円</td></tr>
-            <tr><td>4冊</td><td>2,450円</td><td>24,500円</td></tr>
-            <tr><td>5冊</td><td>2,940円</td><td>29,400円</td></tr>
-            <tr><td>6冊</td><td>3,430円</td><td>34,300円</td></tr>
-            <tr><td>7冊</td><td>3,920円</td><td>39,200円</td></tr>
-            <tr><td>8冊</td><td>4,410円</td><td>44,100円</td></tr>
-            <tr><td>9冊</td><td>4,900円</td><td>49,000円</td></tr>
-            <tr class="all"><td>10冊以上＝読み放題<small>これから出る版も読めます</small></td><td>4,980円</td><td>49,800円</td></tr>
-          </tbody>
-        </table>
-        <p class="note">9冊なら、あと80円で読み放題になります。10冊以上を選ぶと、自動で読み放題の金額になります。</p>
-        </div>
-        <div class="simc">
-        <h3>まとめて配る（お客さまや取引先に配る）</h3>
-        <table>
-          <thead><tr><th>人数</th><th>月払い</th><th>1人あたり</th></tr></thead>
-          <tbody>
-            <tr><td>5人</td><td>4,900円</td><td>980円</td></tr>
-            <tr><td>10人</td><td>9,500円</td><td>950円</td></tr>
-            <tr><td>20人</td><td>16,300円</td><td>815円</td></tr>
-            <tr><td>30人</td><td>23,100円</td><td>770円</td></tr>
-            <tr><td>50人</td><td>36,700円</td><td>734円</td></tr>
-          </tbody>
-        </table>
-        <p class="note">1〜9人目は1人 980円、10人目からは1人 680円です。1人に1冊、業種は受け取った方が選びます。お申込みはお問い合わせから。</p>
-        </div>
-      </div>
-    </details>
-    <dl class="pinfo">
-        <div><dt>お支払い</dt><dd>申込みの日に初回を、以後は毎月同じ日に自動で更新します。無料の期間はありません。中身は見本号でまるごと確かめられます。</dd></div>
-        <div><dt>解約</dt><dd>いつでも解約できます。お届けするメールのリンクから、お手続きいただけます。わからないときは、お問い合わせからご連絡ください。</dd></div>
-        <div><dt>返金</dt><dd>初回のお支払いから7日以内にご連絡いただければ、初回分を返金します。創刊前のお申込みは、創刊号が届いてから7日以内です。</dd></div>
-        <div><dt>お支払い方法</dt><dd>クレジットカード。カードの情報は決済会社（Stripe）が扱い、こちらでは預かりません。</dd></div>
-        <div><dt>届き方</dt><dd>毎月8日に、ご登録のメールアドレスへ、ZINE を開くリンクをお届けします。PDF なので、スマホ・パソコンの標準の機能で開けます（アプリは要りません）。</dd></div>
-        <div><dt>1年まとめ購入</dt><dd>1年分をまとめて買うと、10か月分の金額で12か月読めます（2か月分お得）。1年ごとに自動で更新します。途中で解約しても、お支払い済みの料金は返金しません（初回の返金は上のとおりです）。</dd></div>
-    </dl>
-    </div>
-  </div>
-</section>
-
 <section class="block" id="flow">
   <div class="wrap">
-    <div class="head"><div class="stick"><h2><span class="no">05</span>申込みの流れ</h2></div></div>
+    <div class="head"><div class="stick"><h2><span class="no">04</span>定期購読の流れ</h2></div></div>
     <div class="body">
+      <p class="sec-lead">登録も、毎月のお届けも無料です。</p>
     <div class="flow-row">
     <ol class="steps">
-      <li><b>申込み</b><p>メールアドレスとカードを登録し、続けてご希望のZINEの業種（いくつでも）を選びます。</p></li>
-      <li><b>最初の号</b><p>いまの号から、ご登録いただいたメールアドレス宛にお届けします。創刊前のお申込みは、12月8日の創刊号からのお届けです。</p></li>
-      <li><b>毎月8日</b><p>新しい号をお届けします。12月8日が創刊号（Vol.01）となります。</p></li>
+      <li><b>登録</b><p>メールアドレスを入れて、お届けする版を選びます（いくつでも選べます）。よろしければ、かんたんなアンケート（5問・任意）にもお答えください。</p></li>
+      <li><b>毎月8日にお届け</b><p>ご登録のメールアドレスへ、ZINE を開くリンクをお届けします。創刊前に登録した方には、12月8日の創刊号（Vol.01）からお届けします。</p></li>
     </ol>
     <div class="flow-cta">
-      <a class="btn btn-xl" href="https://buy.stripe.com/3cI14m9yO7tY9WZezVfYY02">月払いで申し込む<span class="ar" aria-hidden="true">→</span></a>
-      <a class="btn btn-xl btn-alt" href="https://buy.stripe.com/28EbJ0cL06pU7OR4ZlfYY01">1年まとめで申し込む<span class="ar" aria-hidden="true">→</span></a>
-      <p class="small"><b>いつでも解約できます。</b>お届けするメールのリンクから、お手続きいただけます。1年まとめ購入は、途中で解約しても返金はありません。わからないときは、お問い合わせからご連絡ください。</p>
+      <a class="btn btn-xl" href="https://docs.google.com/forms/d/e/1FAIpQLScJcfJL_RmDAkXMWjGrurTND27liX8FckBj_-sSmRmFmmdtSw/viewform" target="_blank" rel="noopener">無料で定期購読する<span class="ar" aria-hidden="true">→</span></a>
+      <p class="small">ZINE のお届けは、毎月のメールのリンクから、いつでも止められます。ZINE を読むのに、アプリは要りません。</p>
     </div>
     </div>
     </div>
@@ -318,18 +213,17 @@
 
 <section class="block faq" id="faq">
   <div class="wrap">
-    <div class="head"><div class="stick"><h2><span class="no">06</span>よくある質問</h2></div></div>
+    <div class="head"><div class="stick"><h2><span class="no">05</span>よくある質問</h2></div></div>
     <div class="body">
     <div class="list">
-      <details><summary>どんな人に向けた冊子ですか？</summary><p>沖縄でお店や会社を営んでいて、調べものに時間をとれない方です。その業界の沖縄の市場を知りたい会社の方や、これから始める方も読めます。いろいろな業種のお客さまと話す営業の方には、全業種の今月の数字と話題をまとめた「for 営業職」があります。</p></details>
-      <details><summary>自分の業種、または読みたい業種がありません。</summary><p>創刊のときは15の版からはじめ、順に増やします。お問い合わせから、読みたい業種を教えてください。</p></details>
-      <details><summary>購入後、お店の従業員の中で回し読みしてもいいですか？</summary><p>ご契約のお店・会社の中で読むのはかまいません。PDF やページの画像をそのまま外へ配ったり、Web・SNS に載せたりするのはご遠慮ください。感想の投稿や、new yai been の投稿のシェア・リポストは大歓迎です。</p></details>
-      <details><summary>解約したら、すぐ読めなくなりますか？</summary><p>お支払い済みの期間の終わりまでは、届いた号を読めます。次の更新日からは料金がかかりません。</p></details>
+      <details><summary>あとから料金がかかることはありますか？</summary><p>かかりません。登録も、毎月のお届けも無料です。</p></details>
+      <details><summary>読みたい業種の版がありません。</summary><p>創刊は5冊からはじめます。全業種の今月の数字をまとめた「for 営業職」も読めます。読みたい業種は、<a href="https://docs.google.com/forms/d/e/1FAIpQLSfzzQALPMLMif_6Ae6ZZeHYJS2Xz97iLXHHQRvFEMeT5nF1wg/viewform" target="_blank" rel="noopener">お問い合わせ</a>から教えてください。これからの版づくりの参考にします。</p></details>
+      <details><summary>登録したメールアドレスは、何に使いますか？</summary><p>ZINE をお届けするためと、new yai been からのお知らせに使います。スポンサーやほかの会社に渡すことはありません。くわしくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p></details>
+      <details><summary>アンケートには、答えないといけませんか？</summary><p>お答えは任意です。いただいた答えは、ZINE の内容をよりよくするために使わせていただきます。お一人おひとりの答えを、外に出すことはありません。くわしくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p></details>
+      <details><summary>お届けする版を変えたいときは？</summary><p>同じメールアドレスで、もう一度ご登録ください。お届けする版が、新しく選んだものに置きかわります。</p></details>
+      <details><summary>届いた ZINE を、ほかの人に見せてもいいですか？</summary><p>お店・会社の中で読むのはかまいません。ほかの方には、PDF をそのまま渡すのではなく、このページからの登録をすすめていただけるとうれしいです。PDF やページの画像を、Web・SNS にそのまま載せるのはご遠慮ください。new yai been の投稿のシェアは大歓迎です。</p></details>
+      <details><summary>届くのを止めたいときは？</summary><p>毎月のメールの下のリンクから、いつでも止められます。わからないときは、お問い合わせからご連絡ください。</p></details>
       <details><summary>どのような形で届きますか？</summary><p>届いたメールのリンクを押すと、PDF が開きます。iPhone・Android・Windows・Mac の標準の機能で読めて、アプリは要りません。開けないときは、お問い合わせからご連絡ください。送り直します。</p></details>
-      <details><summary>複数購入し、お客さまにまとめて配りたいです。</summary><p>できます。人数分をまとめてお申込みいただき、受け取った方がそれぞれ業種を選びます。10人目からは1人 月680円です。料金の欄の表と、お問い合わせからどうぞ。</p></details>
-      <details><summary>返金はできますか？</summary><p>初回のお支払いから7日以内にご連絡いただければ、初回分を返金します。くわしくは<a href="tokushoho.html">特定商取引法にもとづく表記</a>をご覧ください。</p></details>
-      <details><summary>領収書は出ますか？</summary><p>お支払いのたびに、メールで届きます。</p></details>
-      <details><summary>インボイスは出ますか？</summary><p>発行していません。1万円未満のお支払いは、インボイスがなくても控除できる特例があります（条件あり。くわしくは税理士へ）。</p></details>
       <details><summary>補助金の申請を手伝ってもらえますか？</summary><p>申請の代行や書類の作成はしていません。制度の内容と締切を、情報として毎月お届けします。</p></details>
       <details><summary>載っている情報は、いつの時点のものですか？</summary><p>作った時点で、出どころを確かめた情報です。届いたあとに、制度の内容や締切が変わることもあります。みなさんの参考になるようにお届けしているものなので、申し込みなど大事な場面では、公式のページで最新の情報もご確認ください。</p></details>
     </div>
@@ -348,7 +242,7 @@
       <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfzzQALPMLMif_6Ae6ZZeHYJS2Xz97iLXHHQRvFEMeT5nF1wg/viewform" target="_blank" rel="noopener">お問い合わせ</a></li>
     </ul>
     <div class="brand">
-      <div class="foot-id"><img class="foot-logo" src="img/logo_nyb_480.png" width="480" height="480" alt="new yai beenのロゴ"><div><p class="foot-copy">沖縄のお店と会社に届ける、新しいカタチのメディア。<br>ZINE スタイルの<span class="nw">「<img class="nyb-i" src="img/title_new-yai-been.svg" width="582" height="108" alt="new yai been">」。</span></p><div class="svc">発行　<span class="nw">おまかせリサーチ しら<span class="bell">Bell</span></span></div><small>© 2026 ONE-X</small></div></div>
+      <div class="foot-id"><img class="foot-logo" src="img/logo_nyb_480.png" width="480" height="480" alt="new yai beenのロゴ"><div><p class="foot-copy">沖縄のお店と会社に届ける、新しいカタチのビジネスメディア。<br>ZINE スタイルの<span class="nw">「<img class="nyb-i" src="img/title_new-yai-been.svg" width="582" height="108" alt="new yai been">」。</span></p><div class="svc">発行　ONE-X</div><small>© 2026 ONE-X</small></div></div>
       <div class="onex" aria-label="one-x">one<span class="dash">-</span>x</div>
     </div>
   </div>
@@ -434,103 +328,61 @@ window.nybScrollTo = function (t, left) {
 })();
 </script>
 <script>
-// 試作 v6：見出しの横の山（角をそろえて重ね、厚みが見える）から、選んだ入口の版をトランプのように配る
+// 01 ZINEの種類：楕円の上を回る表紙。選んだ版がいちばん前に大きく出る（12/2）
 (function () {
   var sec = document.getElementById('editions'); if (!sec) return;
-  var cards = Array.prototype.slice.call(sec.querySelectorAll('.card'));
-  var gates = Array.prototype.slice.call(sec.querySelectorAll('.gates button'));
-  var spot = sec.querySelector('.spot'), table = sec.querySelector('.table'), info = sec.querySelector('.info');
-  var g = -1, hand = [];
-  function jit(i, k) { var x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x) - .5; }
-  function rel(el) { var a = el.getBoundingClientRect(), b = sec.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; }
-  var cells = Array.prototype.slice.call(sec.querySelectorAll('.shelf15 i'));
-  function geo() {
-    var W = cards[0].offsetWidth, sp = rel(spot), tb = rel(table), shelf = cells.length && cells[0].offsetWidth > 0;
-    return { W: W, H: W * 1404 / 992, sp: sp, tb: tb, mob: tb.w < 600, shelf: shelf, cells: shelf ? cells.map(rel) : null };
-  }
-  function shelfPos(G, el, i) {   // PC：3×5 の棚。残った札を前から詰めて並べる
-    var c = G.cells[i];
-    return { x: c.x, y: c.y, r: 0, s: c.w / G.W, z: 10 };
-  }
-  function deckPos(G, i, n) {   // 山：角をそろえて重ねる。下の札ほど少し右下にずれて、厚みが見える
-    var s = G.sp.w / G.W, t = (n - 1 - i) * (G.mob ? .9 : 1.3);
-    return { x: G.sp.x + t, y: G.sp.y + t, r: 0, s: s, z: 10 + i };
-  }
-  function fit(n, tw, mob) {   // 枚数と台の幅から、札の幅・間隔・台の高さを決める
-    var hmax = mob ? 330 : 560, wcap = Math.min(mob ? 240 : 400, hmax * 992 / 1404), gap = mob ? 10 : 24, w, step;
-    if (n === 1) { w = Math.min(wcap, tw * (mob ? .7 : .62)); step = 0; }
-    else if (n === 2) { w = Math.min(wcap * .92, (tw - gap) / 2); step = w + gap; }
-    else {
-      w = Math.min(wcap * .82, tw / (1 + (n - 1) * .62));   // 後ろの札も表紙の6割ほどは見える
-      step = Math.min(w + gap, (tw - w) / (n - 1));
-    }
-    return { w: w, step: step, total: w + (n - 1) * step, h: w * 1404 / 992 };
-  }
-  function handPos(G, k, n) {   // 配った札：傾けず、高さをそろえて一列に
-    var L = G.L, x0 = G.tb.x + (G.tb.w - L.total) / 2;
-    if (n === 1 && !G.mob) x0 = G.tb.x + Math.min(48, (G.tb.w - L.total) / 2);   // 1枚は、ページ全体で中央に見えるよう左の名前に寄せる
-    return { x: x0 + k * L.step, y: G.tb.y + (G.tb.h - L.h) / 2, r: 0, s: L.w / G.W, z: 100 + k };
-  }
-  function css(el, p) {
-    el.style.transform = 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px) rotate(' + p.r.toFixed(1) + 'deg) scale(' + p.s.toFixed(4) + ')';
-    el.style.zIndex = p.z;
-  }
-  function list() {   // 左（スマホは上）に、その入口の版を全部並べる。先に書いてから、札の置き場所を決める
-    info.querySelector('.grp').textContent = gates[g].firstChild.textContent;
-    var ul = info.querySelector('.eds'); ul.classList.toggle('one', hand.length === 1);
-    ul.innerHTML = hand.map(function (el) {
-      return '<li><b>' + el.dataset.n + '</b><span>' + el.dataset.d + '</span>' + (el.dataset.s ? '<a href="' + el.dataset.s + '">見本号を読む →</a>' : '') + '</li>';
-    }).join('');
-    info.classList.add('swap'); requestAnimationFrame(function () { requestAnimationFrame(function () { info.classList.remove('swap'); }); });
-  }
-  function alignHead(G) {   // PC：見出しの字の頭を、手札の上の端にそろえる
-    if (G.mob || !G.L) return;
-    var cardTop = G.tb.y + (G.tb.h - G.L.h) / 2, infoTop = rel(info).y;   // 箱の上の端（上の余白には左右されない）
-    var grp = info.querySelector('.grp'), fs = parseFloat(getComputedStyle(grp).fontSize), lh = parseFloat(getComputedStyle(grp).lineHeight) || fs * 1.25;
-    var inner = (lh - fs) / 2 + fs * .08;   // 行の上の余白と、字の上の小さなすき間
-    info.style.setProperty('--cardtop', Math.max(0, cardTop - infoTop - inner).toFixed(1) + 'px');
-  }
-  function settle() {   // 位置を測り直して、ずれがあれば静かに合わせる
-    var G = geo(); G.L = fit(hand.length, table.clientWidth, table.clientWidth < 600); G.tb.h = table.clientHeight;
-    var rest = cards.filter(function (el) { return hand.indexOf(el) < 0; });
-    rest.forEach(function (el, i) { css(el, G.shelf ? shelfPos(G, el, i) : deckPos(G, i, rest.length)); });
-    hand.forEach(function (el, k) { css(el, handPos(G, k, hand.length)); });
-  }
-  function deal(ng, quick) {
-    if (ng === g && !quick) return;
-    g = ng;
-    gates.forEach(function (b, k) { b.classList.toggle('on', k === ng); b.setAttribute('aria-pressed', k === ng); });
-    var rest = cards.filter(function (el) { return +el.dataset.g !== ng; });
-    hand = cards.filter(function (el) { return +el.dataset.g === ng; });
-    list();
-    var mob = table.clientWidth < 600, L = fit(hand.length, table.clientWidth, mob);
-    table.style.transition = 'none'; table.style.height = Math.round(L.h + (mob ? 24 : 40)) + 'px';   // 高さはすぐ切りかえる（変わる途中に棚の位置を測ると、ずれる）
-    var G = geo(); G.L = L; G.tb.h = L.h + (mob ? 24 : 40); alignHead(G);
-    // 前の手札は山へ戻し、山をそろえ直す
-    rest.forEach(function (el, i) { el.style.transitionDelay = '0ms'; el.classList.remove('dealt'); css(el, G.shelf ? shelfPos(G, el, i) : deckPos(G, i, rest.length)); });
-    // 選んだ版は、山のいちばん上から1枚ずつ配る
-    // 棚（PC）：いまの場所からそのまま飛ぶ。山（スマホ）：山のいちばん上から
-    hand.forEach(function (el) { el.style.zIndex = 300; if (G.shelf && el.style.transform) return; el.style.transition = 'none'; var p = G.shelf ? shelfPos(G, el, cards.indexOf(el)) : deckPos(G, rest.length, rest.length + 1); p.z = 300; css(el, p); });
-    void sec.offsetWidth;
-    hand.forEach(function (el, k) {
-      el.style.transition = ''; el.style.transitionDelay = (quick ? 0 : 250 + k * 150) + 'ms'; el.classList.add('dealt');
-      css(el, handPos(G, k, hand.length));
+  var ring = sec.querySelector('.ring'), cards = [].slice.call(ring.querySelectorAll('.card'));
+  var gates = [].slice.call(sec.querySelectorAll('.gates button')), info = sec.querySelector('.info');
+  var n = cards.length, pos = 0, cur = -1, TAU = Math.PI * 2;
+  function mod(a) { return ((a % n) + n) % n; }
+  function place() {
+    var rw = ring.clientWidth, W = cards[0].offsetWidth;
+    var side = .5 + .5 * (Math.cos(TAU / n) + 1) / 2;           // 隣の札の大きさ
+    var rx = Math.max(40, (rw / 2 - W * side / 2) / Math.sin(TAU / n)), ry = W * .22;
+    cards.forEach(function (el, i) {
+      var t = (i - pos) * TAU / n, d = (Math.cos(t) + 1) / 2, sc = .5 + .5 * d;
+      el.style.transform = 'translate(' + (Math.sin(t) * rx).toFixed(1) + 'px,' + (-(1 - d) * ry).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+      el.style.zIndex = Math.round(d * 100);
+      el.style.filter = 'brightness(' + (.72 + .28 * d).toFixed(2) + ')';
     });
-    setTimeout(function () { hand.forEach(function (el) { el.style.transitionDelay = '0ms'; }); settle(); }, quick ? 30 : 250 + hand.length * 150 + 450);
+    var c = mod(Math.round(pos));
+    cards.forEach(function (el, i) { el.classList.toggle('front', i === c); });
+    if (c !== cur) { cur = c; show(); }
   }
-  gates.forEach(function (b, k) { b.addEventListener('click', function () {
-    deal(k);
-    var r = table.getBoundingClientRect(), vh = (window.visualViewport && visualViewport.height) || innerHeight;
-    if (r.top > vh * .55) scrollBy({ top: r.top - vh * .3, behavior: 'smooth' });
-  }); });
-  cards.forEach(function (el) { el.addEventListener('click', function () {
-    if (hand.indexOf(el) < 0) deal(+el.dataset.g);   // 配った札は押しても何もしない。棚・山の札は、その入口を開く
-  }); });
-  sec.querySelectorAll('[data-goto]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); deal(+a.dataset.goto); table.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
-  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { deal(g, true); }, 150); });
-  // 文字や画像が読み込まれて位置が決まってから配る
-  function start() { deal(0); }
-  if (document.readyState === 'complete') start(); else addEventListener('load', start);
+  function show() {
+    var el = cards[cur];
+    gates.forEach(function (b, k) { b.classList.toggle('on', k === cur); b.setAttribute('aria-pressed', k === cur); });
+    info.classList.add('swap');
+    setTimeout(function () {
+      info.querySelector('.nm').textContent = el.dataset.n;
+      info.querySelector('.ds').textContent = el.dataset.d;
+      info.querySelector('.sm').innerHTML = el.dataset.s ? '<a href="' + el.dataset.s + '">見本号を読む →</a>' : '';
+      info.classList.remove('swap');
+    }, 150);
+  }
+  function go(i) {   // いちばん近い回り方で i を前へ
+    var d = mod(i - pos); if (d > n / 2) d -= n;
+    ring.classList.add('anim'); pos = Math.round(pos + d); place();
+  }
+  gates.forEach(function (b, k) { b.addEventListener('click', function () { go(k); }); });
+  ring.querySelector('.prev').addEventListener('click', function () { go(Math.round(pos) - 1); });
+  ring.querySelector('.next').addEventListener('click', function () { go(Math.round(pos) + 1); });
+  ring.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') go(Math.round(pos) - 1); if (e.key === 'ArrowRight') go(Math.round(pos) + 1); });
+  // 指・マウスで回す（縦のスクロールはそのまま）
+  var down = false, x0 = 0, p0 = 0, moved = false;
+  ring.addEventListener('pointerdown', function (e) { if (e.target.closest('.rp')) return; down = true; moved = false; x0 = e.clientX; p0 = pos; });
+  window.addEventListener('pointermove', function (e) {
+    if (!down) return; var dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) < 6) return;
+    if (!moved) { moved = true; ring.classList.remove('anim'); ring.classList.add('drag'); }
+    pos = p0 - dx / (cards[0].offsetWidth * .9); place();
+  });
+  window.addEventListener('pointerup', function () { if (!down) return; down = false; ring.classList.remove('drag'); if (moved) go(Math.round(pos)); });
+  window.addEventListener('pointercancel', function () { if (!down) return; down = false; ring.classList.remove('drag'); go(Math.round(pos)); });
+  cards.forEach(function (el, i) { el.addEventListener('click', function () { if (!moved && i !== cur) go(i); }); });
+  sec.querySelectorAll('[data-goto]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); go(+a.dataset.goto); ring.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { ring.classList.remove('anim'); place(); }, 120); });
+  if (document.readyState === 'complete') place(); else { place(); addEventListener('load', place); }
 })();
 </script>
 </body>

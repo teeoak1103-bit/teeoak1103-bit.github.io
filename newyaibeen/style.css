@@ -393,3 +393,10 @@ footer small { display: block; margin-top: 12px; color: var(--gray); font-size: 
 /* 決定ボタンの矢印は「見本号を読む →」と同じ形にそろえる（11/11 本人）：文字のあとに → 、すき間 14px、乗せると右へ動く */
 .btn-xl { justify-content: center; gap: 14px; padding: 0 36px; }
 
+
+
+/* 12/2 本人：最初の画面の「free!!」は手書き風（Gloria Hallelujah・08-2）、new yai been のオレンジ、少し斜め。横に小さく free web magazine */
+.price .free-fig { align-items: flex-end; flex-wrap: wrap; gap: .1em .6em; }
+.price .free { font-family: "Gloria Hallelujah", var(--jp); font-weight: 400; color: var(--mark); font-size: 21vw; line-height: 1.05; display: inline-block; white-space: nowrap; transform: rotate(-6deg); transform-origin: 0 100%; margin: .04em 0 .04em; }
+.price .free-yen { font-family: var(--en); font-style: italic; font-weight: 600; font-size: 16px; line-height: 1.2; padding-bottom: .6em; white-space: nowrap; }
+@media (min-width: 960px) { .price .free { font-size: 8vw; } .price .free-yen { font-size: 24px; } }
