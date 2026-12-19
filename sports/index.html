@@ -78,9 +78,9 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Red+Hat+Display:wght@600;700;800;900&family=Roboto+Slab:wght@800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Red+Hat+Display:wght@400;600;700;800;900&family=Roboto+Slab:wght@800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Red+Hat+Display:wght@600;700;800;900&family=Roboto+Slab:wght@800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=optional"></noscript>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Red+Hat+Display:wght@400;600;700;800;900&family=Roboto+Slab:wght@800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=optional"></noscript>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4K0JKX76L0');
 addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-4K0JKX76L0';document.head.appendChild(s);},1500);});</script>
 <style>
@@ -618,6 +618,25 @@ ul{list-style:none;margin:0;padding:0}
 .roles li{padding:2.4rem 2rem 2.8rem;border-top:.4rem solid var(--index-color);background:var(--color-snow);border-radius:0 0 var(--radius-inner) var(--radius-inner);font-size:1.8rem;font-weight:700;line-height:var(--leading-half)}
 .roles li:nth-child(1){--index-color:var(--color-01)}.roles li:nth-child(2){--index-color:var(--color-02)}.roles li:nth-child(3){--index-color:var(--color-03)}.roles li:nth-child(4){--index-color:var(--color-05)}.roles li:nth-child(5){--index-color:var(--color-06)}
 .rp-steps.is-2{grid-template-columns:1fr 1fr}
+/* 12/19 トレーニング内容：01→04 で、ひとり → チームへ広がる階段（PC は1画面で見える） */
+.cf-grow{margin-top:4.8rem}
+.cf-ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4rem;list-style:none;padding:0;margin:0}
+.cf-rung{display:flex;flex-direction:column;padding:2.4rem 0 0;border-top:.4rem solid var(--index-color)}
+.cf-rung:nth-child(1){--index-color:var(--color-01);margin-top:13.5rem}.cf-rung:nth-child(2){--index-color:var(--color-02);margin-top:9rem}
+.cf-rung:nth-child(3){--index-color:var(--color-03);margin-top:4.5rem}.cf-rung:nth-child(4){--index-color:var(--color-04)}
+.cf-rung .rp-step-no{font-size:4rem}.cf-rung .rp-step-title{margin-top:1.2rem}
+.cf-scale{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.6rem;margin-top:3.2rem;font-size:1.5rem;font-weight:700}
+.cf-scale svg{display:block;width:100%;height:4rem}
+.cf-scale span:last-child{font-size:1.8rem}
+/* 12/19 料金について（大きく）と、部活動・クラブチーム */
+.cf-price{margin-top:6.4rem;padding-top:4rem;border-top:1px solid var(--color-border)}
+.cf-price-h{font-size:2.4rem;font-weight:700;line-height:var(--leading-half);letter-spacing:var(--tracking-base)}
+.cf-price-main{margin-top:1.6rem;font-size:2.2rem;font-weight:700;line-height:1.7;letter-spacing:var(--tracking-base)}
+.cf-price-edu{margin-top:4rem;padding-left:2.4rem;border-left:.4rem solid var(--color-02);max-width:80rem}
+.cf-price-edu p{font-size:1.7rem;line-height:var(--leading-loose);letter-spacing:var(--tracking-base)}
+.cf-price-edu p+p{margin-top:1.6rem}
+.cf-price-edu strong{font-size:1.9rem;font-weight:700}
+.cf-price-edu .cf-price-cta{font-size:1.9rem;font-weight:700}
 @media (max-width:767px){
   .tm{margin-top:4.8rem;padding:3.2rem 2rem}
   .tm-row{gap:.8rem}
@@ -639,6 +658,18 @@ ul{list-style:none;margin:0;padding:0}
   .roles{grid-template-columns:1fr 1fr;margin-top:3.2rem}
   .roles li{font-size:1.5rem;padding:2rem 1.6rem}
   .rp-steps.is-2{grid-template-columns:1fr}
+  .cf-grow{margin-top:3.2rem}
+  .cf-ladder{grid-template-columns:1fr;gap:3.2rem}
+  .cf-rung{display:block;margin-top:0!important;padding:0 0 0 2rem;border-top:0;border-left:solid var(--index-color)}
+  .cf-rung:nth-child(1){border-left-width:.2rem}.cf-rung:nth-child(2){border-left-width:.4rem}.cf-rung:nth-child(3){border-left-width:.6rem}.cf-rung:nth-child(4){border-left-width:.8rem}
+  .cf-rung .rp-step-no{font-size:3.6rem}
+  .cf-scale{display:none}
+  .cf-price{margin-top:4.8rem;padding-top:3.2rem}
+  .cf-price-h{font-size:2rem}
+  .cf-price-main{font-size:1.8rem}
+  .cf-price-edu{margin-top:3.2rem;padding-left:1.6rem;border-left-width:.3rem}
+  .cf-price-edu p{font-size:1.5rem}
+  .cf-price-edu strong,.cf-price-edu .cf-price-cta{font-size:1.7rem}
 }
 
 /* ===== 12/17 サービスの名前 ===== */
@@ -797,6 +828,252 @@ ul{list-style:none;margin:0;padding:0}
 .svc-kana{display:block;margin-top:1.6rem;font-size:2rem;font-weight:500;line-height:1.3;letter-spacing:.1em;color:var(--color-smoke)}@media (max-width:767px){.svc-kana{margin-top:1rem;font-size:1.5rem}}
 /* 12/17 本人：Service の見出しの書体（Roboto Slab）を、メニュー・絞りこみ・分類のラベルにも */.l-nav-link.is-2line b{font-family:var(--font-slab);font-weight:800;letter-spacing:.02em}.jp-filter button{font-family:"Roboto Slab",Inter,"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-weight:800;letter-spacing:.02em}.journal-tag{font-family:"Roboto Slab",Inter,"Noto Sans JP",sans-serif;font-weight:800;letter-spacing:.02em}.jn-tag{font-family:"Roboto Slab",Inter,"Noto Sans JP",sans-serif;font-weight:800;letter-spacing:.02em}
 .consult-note{margin-top:3.2rem;font-size:1.5rem;line-height:1.9;font-weight:500}.consult-note a{font-weight:700;text-decoration:underline;text-underline-offset:.3em;white-space:nowrap}@media (max-width:767px){.consult-note{margin-top:2.4rem;font-size:1.5rem}}
+
+/* 12/19 4つの図を作り直し：太い文字と線だけで見せる（箱・吹き出し・枝分かれの線は使わない） */
+.cfx-sum{margin-top:12rem}
+.cfx-sum-list{list-style:none;margin:0;padding:0 0 0 9.6rem}
+.cfx-sum-list li{position:relative;display:flex;align-items:baseline;gap:2.4rem;padding:.8rem 0}
+.cfx-sum-list b{font-family:var(--font-red-hat);font-weight:900;font-size:clamp(4rem,6vw,8rem);line-height:1;letter-spacing:-.035em;color:var(--color-base)}
+.cfx-sum-list .is-cf b{padding-bottom:1.2rem}
+.cfx-sum-list span{font-size:2.2rem;font-weight:700;color:var(--color-smoke);letter-spacing:var(--tracking-base)}
+.cfx-sum-list .is-cf b{background:linear-gradient(90deg,var(--color-01),var(--color-02),var(--color-03),var(--color-04),var(--color-05),var(--color-06)) no-repeat left bottom/100% .5rem}
+.cfx-sum-list .is-cf span{color:var(--color-base)}
+.cfx-sum-list .is-cf em{display:block;margin-top:.4rem;font-style:normal;font-family:var(--font-red-hat);font-weight:800;font-size:1.8rem}
+.cfx-sum-list .is-cf{margin-top:2.4rem}
+.cfx-sum-list .is-cf::before{content:"+";position:absolute;left:-8rem;top:50%;transform:translateY(-55%);font-family:var(--font-red-hat);font-weight:300;font-size:clamp(3.2rem,3.6vw,5.2rem);line-height:1;color:var(--color-smoke)}
+.cfx-sum-total{position:relative;display:flex;align-items:baseline;flex-wrap:wrap;gap:1.6rem 3.2rem;margin-top:3.2rem;padding:3.2rem 0 0 9.6rem;border-top:.2rem solid var(--color-base)}
+.cfx-sum-total::before{content:"=";position:absolute;left:1.6rem;top:calc(3.2rem + clamp(2rem,3.2vw,4.8rem));transform:translateY(-55%);font-family:var(--font-red-hat);font-weight:300;font-size:clamp(3.2rem,3.6vw,5.2rem);line-height:1;color:var(--color-smoke)}
+.cfx-sum-total b{font-family:var(--font-red-hat);font-weight:900;font-size:clamp(4rem,6.4vw,9.6rem);line-height:1;letter-spacing:-.04em;padding-bottom:2rem;background:linear-gradient(90deg,var(--color-01),var(--color-02),var(--color-03),var(--color-04),var(--color-05),var(--color-06)) no-repeat left bottom/100% .8rem}
+.cfx-sum-total span{font-size:2.2rem;font-weight:700;letter-spacing:var(--tracking-base)}
+
+.cfx-word{margin-top:8rem}
+.cfx-word-label{font-size:1.6rem;font-weight:700;color:var(--color-muted);text-align:center}
+.cfx-word-say{margin-top:1.6rem;font-size:clamp(3.2rem,4.4vw,6.4rem);font-weight:900;line-height:1.3;letter-spacing:-.02em;text-align:center}
+.cfx-word-cols{display:grid;grid-template-columns:1fr 1fr;margin-top:5.6rem;border-top:.3rem solid var(--color-base)}
+.cfx-word-cols>div{padding:4rem 4.8rem 0}
+.cfx-word-cols>div+div{border-left:1px solid var(--color-border)}
+.cfx-word-if{font-size:1.5rem;font-weight:700;color:var(--color-muted)}
+.cfx-word-as{margin-top:1.2rem;font-size:clamp(2.8rem,3.4vw,4.4rem);font-weight:900;line-height:1.3;letter-spacing:-.02em}
+.cfx-word-voice{margin-top:2.4rem;font-size:1.8rem;font-weight:700;line-height:1.7}
+.cfx-word-cols .is-low .cfx-word-as,.cfx-word-cols .is-low .cfx-word-voice{color:#A8A8A8}
+.cfx-word-cols .is-high .cfx-word-as{color:var(--color-02)}
+.cfx-word-key{margin-top:8rem;font-size:clamp(2.4rem,2.8vw,3.6rem);font-weight:900;line-height:1.5;text-align:center}
+
+.cfx-roles{display:flex;flex-wrap:wrap;margin:6.4rem 0 0;padding:0;list-style:none;font-size:clamp(2.4rem,3vw,4rem);font-weight:900;line-height:1.7;letter-spacing:-.01em}
+.cfx-roles li{white-space:nowrap}
+.cfx-roles li:not(:last-child)::after{content:"/";margin:0 .45em;font-family:var(--font-red-hat);font-weight:400;color:var(--c)}
+.cfx-roles li:nth-child(1){--c:var(--color-01)}.cfx-roles li:nth-child(2){--c:var(--color-02)}.cfx-roles li:nth-child(3){--c:var(--color-03)}
+.cfx-roles li:nth-child(4){--c:var(--color-05)}.cfx-roles li:nth-child(5){--c:var(--color-06)}
+
+.cfx-path{margin-top:12rem}
+.cfx-path ol{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0 0 4.8rem;list-style:none}
+.cfx-path ol::before{content:"";position:absolute;left:.8rem;right:1.6rem;bottom:1.4rem;height:.3rem;background:var(--color-base)}
+.cfx-path ol::after{content:"";position:absolute;right:0;bottom:.5rem;border-left:2.4rem solid var(--color-base);border-top:1.05rem solid transparent;border-bottom:1.05rem solid transparent}
+.cfx-path li{position:relative;font-size:clamp(2.2rem,2.6vw,3.6rem);font-weight:900;line-height:1.3;letter-spacing:-.01em;color:var(--c)}
+.cfx-path li::after{content:"";position:absolute;left:0;top:calc(100% + 2.35rem);width:1.8rem;height:1.8rem;border-radius:50%;background:var(--c);box-shadow:0 0 0 .5rem var(--color-bg)}
+.cfx-path li.is-from{--c:var(--color-base)}
+.cfx-path li:nth-child(2){--c:var(--color-01)}.cfx-path li:nth-child(3){--c:var(--color-02)}.cfx-path li:nth-child(4){--c:var(--color-03)}
+
+@media (max-width:767px){
+  .cfx-sum{margin-top:8rem}
+  .cfx-sum-list{padding-left:3.6rem}
+  .cfx-sum-list li{display:block;padding:.6rem 0}
+  .cfx-sum-list b{display:block;font-size:3.6rem}
+  .cfx-sum-list span{display:block;margin-top:.4rem;font-size:1.6rem}
+  .cfx-sum-list .is-cf b{padding-bottom:.8rem;background-size:100% .4rem}
+  .cfx-sum-list .is-cf{margin-top:1.6rem}
+  .cfx-sum-list .is-cf::before{left:-3.2rem;top:2rem;transform:none;font-size:2.8rem}
+  .cfx-sum-list .is-cf em{font-size:1.4rem}
+  .cfx-sum-total{margin-top:2.4rem;padding:2.4rem 0 0 3.6rem;border-top-width:.2rem}
+  .cfx-sum-total::before{left:.4rem;top:3.4rem;transform:none;font-size:2.8rem}
+  .cfx-sum-total b{font-size:3.8rem;padding-bottom:1.2rem;background-size:100% .6rem}
+  .cfx-sum-total span{font-size:1.6rem}
+  .cfx-word{margin-top:5.6rem}
+  .cfx-word-label{font-size:1.4rem}
+  .cfx-word-say{font-size:3rem}
+  .cfx-word-cols{grid-template-columns:1fr;margin-top:4rem}
+  .cfx-word-cols>div{padding:3.2rem 0 0}
+  .cfx-word-cols>div+div{margin-top:3.2rem;border-left:0;border-top:1px solid var(--color-border)}
+  .cfx-word-if{font-size:1.4rem}
+  .cfx-word-as{font-size:2.8rem}
+  .cfx-word-voice{margin-top:1.6rem;font-size:1.6rem}
+  .cfx-word-key{margin-top:5.6rem;font-size:2.2rem}
+  .cfx-roles{display:block;margin-top:4rem;font-size:2.6rem;line-height:1.5}
+  .cfx-roles li{padding:.8rem 0}
+  .cfx-roles li:not(:last-child)::after{content:none}
+  .cfx-roles li::before{content:"/";margin-right:.4em;font-family:var(--font-red-hat);font-weight:400;color:var(--c)}
+  .cfx-roles li:nth-child(6){--c:var(--color-04)}
+  .cfx-path{margin-top:7.2rem}
+  .cfx-path ol{grid-template-columns:1fr;row-gap:4rem;padding:0 0 6.4rem 4rem}
+  .cfx-path ol::before{left:.75rem;right:auto;top:1.2rem;bottom:2rem;width:.3rem;height:auto}
+  .cfx-path ol::after{right:auto;left:0;bottom:0;border-left:1.05rem solid transparent;border-right:1.05rem solid transparent;border-top:2.4rem solid var(--color-base);border-bottom:0}
+  .cfx-path li{font-size:2.6rem}
+  .cfx-path li::after{left:-4rem;top:.6rem;bottom:auto;margin:0}
+}
+
+/* 12/19 こんなチームに：箱をやめ、罫線と大きな文字、色の番号だけ */
+.cfx-for{display:grid;grid-template-columns:1fr 1fr;column-gap:6.4rem;margin:5.6rem 0 0;padding:0;list-style:none;counter-reset:cfx-for}
+.cfx-for li{position:relative;padding:2.8rem 0 3.2rem;border-top:.2rem solid var(--color-base);font-size:clamp(2.2rem,2.2vw,3rem);font-weight:900;line-height:1.5;letter-spacing:-.01em;counter-increment:cfx-for}
+.cfx-for li:nth-last-child(-n+2){border-bottom:.2rem solid var(--color-base)}
+.cfx-for li::before{content:none;position:absolute;left:0;top:3.4rem;font-family:var(--font-red-hat);font-weight:900;font-size:1.8rem;line-height:1;color:var(--c)}
+.cfx-for li:nth-child(1){--c:var(--color-01)}.cfx-for li:nth-child(2){--c:var(--color-02)}.cfx-for li:nth-child(3){--c:var(--color-03)}
+.cfx-for li:nth-child(4){--c:var(--color-04)}.cfx-for li:nth-child(5){--c:var(--color-05)}.cfx-for li:nth-child(6){--c:var(--color-06)}
+@media (max-width:767px){
+  .cfx-for{grid-template-columns:1fr;margin-top:4rem}
+  .cfx-for li{padding:2rem 0 2.2rem;font-size:2rem}
+  .cfx-for li:nth-last-child(2){border-bottom:0}
+  .cfx-for li::before{top:2.5rem;font-size:1.6rem}
+  .cfx-for br.pc{display:inline}
+}
+
+/* 12/19 背景の写真：各部分のいちばん後ろに置き、文字の側へ白く溶かす（本人選定の Pexels の実写） */
+.rp-hero,.rp-sec,.l-footer{isolation:isolate}
+.l-footer{position:relative}
+.cfx-photo{position:absolute;top:0;right:0;z-index:-1;width:62%;height:72rem;opacity:var(--o,.4);pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 35%,transparent 100%)}
+.cfx-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.cfx-photo.is-wide{width:72%;height:84rem;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 45%,transparent 100%)}
+.cfx-photo.is-left{left:0;right:auto;width:52%;height:76rem;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 0 0,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 100% 100% at 0 0,#000 35%,transparent 100%)}
+.cfx-photo.is-hero{top:0;bottom:0;width:66%;height:auto;-webkit-mask-image:radial-gradient(ellipse 100% 90% at 100% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 100% 90% at 100% 40%,#000 40%,transparent 100%)}
+.cfx-path-wrap{position:relative;isolation:isolate;margin-top:12rem}
+.cfx-path-wrap .cfx-path{margin-top:0;padding:12rem 0 10rem}
+.cfx-photo.is-band{top:0;bottom:0;left:calc(var(--spacing-m)*-1);right:calc(var(--spacing-m)*-1);width:auto;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent)}
+@media (max-width:767px){
+  .cfx-photo,.cfx-photo.is-wide,.cfx-photo.is-left,.cfx-photo.is-hero{left:0;right:0;width:100%;height:44rem;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent);mask-image:linear-gradient(to bottom,#000 30%,transparent)}
+  .cfx-photo{opacity:calc(var(--o,.4)*.8)}
+  .cfx-path-wrap{margin-top:7.2rem}
+  .cfx-path-wrap .cfx-path{padding:6.4rem 0}
+}
+/* 12/19 Why：横に長い写真に、人がぽつんと1人 */
+.cfx-alone{position:relative;margin:-8rem calc(var(--spacing-m)*-1) 6.4rem;height:clamp(48rem,46vw,72rem)}
+.cfx-alone-img{position:absolute;inset:0;z-index:-1;opacity:.9;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 78%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 78%,transparent)}
+.cfx-alone-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.cfx-alone-head{position:absolute;left:var(--spacing-m);top:18%}
+/* 12/19 料金：部活動・クラブチームの文の右に学童野球 */
+.cf-price-kids{display:grid;grid-template-columns:minmax(0,1fr) 36rem;column-gap:6.4rem;align-items:center;margin-top:4rem}
+.cf-price-kids .cf-price-edu{margin-top:0}
+.cf-kids{margin:0}
+.cf-kids img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+@media (max-width:767px){
+  .cfx-alone{margin:-7.2rem calc(var(--spacing-m)*-1) 0;height:auto}
+  .cfx-alone-img{position:relative;height:30rem;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 75%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 75%,transparent)}
+  .cfx-alone-img img{object-position:72% 50%}
+  .cfx-alone-head{position:static;padding:0 var(--spacing-m);margin-top:.8rem}
+  .cf-price-kids{grid-template-columns:1fr;row-gap:3.2rem}
+  .cf-kids img{aspect-ratio:4/3;object-position:50% 40%}
+}
+/* 12/19 Program：01→04 の段に沿って、カーブを描きながら上がる線（個人→チーム） */
+.cf-grow{position:relative}
+.cf-rung{border-top:0;position:relative}
+.cf-rung::before{content:"";position:absolute;left:-.7rem;top:-.7rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--index-color);box-shadow:0 0 0 .4rem var(--color-white)}
+.cf-rung:nth-child(1){margin-top:19rem}.cf-rung:nth-child(2){margin-top:16rem}.cf-rung:nth-child(3){margin-top:11.5rem}.cf-rung:nth-child(4){margin-top:5rem}
+.cf-curve{position:absolute;left:0;right:0;top:-2rem;height:21rem;pointer-events:none}
+.cf-curve svg{display:block;width:100%;height:100%;overflow:visible}
+.cf-curve-head{position:absolute;right:-1.2rem;top:-.6rem;width:0;height:0;border-left:2.2rem solid var(--color-04);border-top:1rem solid transparent;border-bottom:1rem solid transparent;transform:rotate(-16deg);transform-origin:0 50%}
+.cf-curve-from,.cf-curve-to{position:absolute;font-size:1.6rem;font-weight:700;letter-spacing:var(--tracking-base)}
+.cf-curve-from{left:0;top:15.6rem}
+.cf-curve-to{right:0;top:-3.6rem;font-size:2rem}
+.cf-ladder{position:relative;z-index:1}
+/* 12/19 Beyond：線は色が移り変わり、右へ抜けていく（その先へ） */
+.cfx-path ol::before{right:calc(var(--spacing-m)*-1);height:.4rem;background:linear-gradient(to right,var(--color-base) 0,var(--color-base) 12%,var(--color-01) 38%,var(--color-02) 62%,var(--color-03) 84%,transparent 100%)}
+.cfx-path ol::after{content:none}
+.cfx-path li{font-size:clamp(2.4rem,3vw,4.4rem)}
+/* 12/19 取り組み方：大きく */
+.cf-style-h{font-size:3.2rem;font-weight:900}
+.u-ib{display:inline-block}
+.cf-style-list{margin-top:3.2rem;column-gap:4.8rem}
+.cf-style-list>div{padding-top:2.4rem;border-top:.2rem solid var(--color-base)}
+.cf-style-list dt{font-size:2.4rem;font-weight:900}
+.cf-style-list dd{margin-top:1.2rem;font-size:1.7rem;color:var(--color-base)}
+@media (max-width:767px){
+  .cf-curve,.cf-rung::before{display:none}
+  .cf-rung{border-left:solid var(--index-color)}
+  .cfx-path ol::before{right:auto;bottom:-2.4rem;height:auto;background:linear-gradient(to bottom,var(--color-base) 0,var(--color-01) 35%,var(--color-02) 60%,var(--color-03) 82%,transparent 100%)}
+  .cfx-path li{font-size:2.6rem}
+  .cf-style-h{font-size:2.4rem}
+  .cf-style-list dt{font-size:2rem}
+  .cf-style-list dd{font-size:1.5rem}
+}
+/* 12/19 For Teams：罫線をやめ、余白で区切る */
+.cfx-for{row-gap:4.8rem;margin-top:6.4rem}
+.cfx-for li,.cfx-for li:nth-last-child(-n+2){padding:0;border:0}
+@media (max-width:767px){.cfx-for{row-gap:3.2rem;margin-top:4rem}.cfx-for li{padding:0}}
+/* 12/19 料金：学童野球は、ほかと同じく右に透かして重ねる（空きを作らない） */
+.cf-price{position:relative;isolation:isolate}
+.cf-price-kids{display:block}
+.cf-kids{position:absolute;top:-4rem;bottom:-8rem;right:calc(var(--spacing-m)*-1);width:52%;z-index:-1;opacity:.55;pointer-events:none;-webkit-mask-image:linear-gradient(to left,#000 35%,transparent),linear-gradient(to bottom,transparent,#000 20%,#000 75%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,#000 35%,transparent),linear-gradient(to bottom,transparent,#000 20%,#000 75%,transparent);mask-composite:intersect}
+.cf-kids img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 55%}
+@media (max-width:767px){
+  .cf-kids{top:auto;bottom:-6rem;left:calc(var(--spacing-m)*-1);width:auto;height:70%;opacity:.35;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 40%,#000 70%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 40%,#000 70%,transparent)}
+  .cf-kids img{aspect-ratio:auto;object-position:50% 55%}
+}
+/* 12/19 線は、個人（細い）→ チーム（太い）。足し算は COMMUNICATION だけ太く */
+.cf-curve-head{right:-1.6rem;top:-1.1rem;border-left:3rem solid var(--color-04);border-top:1.5rem solid transparent;border-bottom:1.5rem solid transparent}
+.cfx-sum-list b{font-weight:400;letter-spacing:-.02em}
+.cfx-sum-list .is-cf b{font-weight:900;letter-spacing:-.035em}
+/* For Teams：左右の間を詰める */
+.cfx-for{grid-template-columns:repeat(2,max-content);column-gap:12rem}
+@media (max-width:767px){.cfx-for{grid-template-columns:1fr}}
+/* 12/19 扇：個人から、チームへ末広がり */
+.cf-curve-to{top:-6.4rem;right:0;font-size:2.2rem}
+/* 12/19 Program：図を上へ */
+.cf-grow{margin-top:0}
+/* 12/19 Beyond：線をやめ、段々に上がる形 */
+.cfx-path ol{grid-template-columns:repeat(4,1fr);gap:2.4rem;padding:0;align-items:start}
+.cfx-path ol::before,.cfx-path ol::after,.cfx-path li::after{content:none}
+.cfx-path li{padding-top:2.4rem;border-top:.4rem solid var(--c);font-size:clamp(2.2rem,2.6vw,3.8rem)}
+.cfx-path li:nth-child(1){margin-top:13.5rem}.cfx-path li:nth-child(2){margin-top:9rem}.cfx-path li:nth-child(3){margin-top:4.5rem}
+/* 12/19 言葉と関係性：折り返さない */
+.cfx-word-as{font-size:clamp(2.4rem,2.6vw,3.6rem);white-space:nowrap}
+.cfx-word-voice{white-space:nowrap}
+@media (max-width:767px){
+  .cfx-path ol{grid-template-columns:1fr;gap:2.4rem;padding:0}
+  .cfx-path li{margin-top:0!important;padding:0 0 0 2rem;border-top:0;border-left:solid var(--c);font-size:2.6rem}
+  .cfx-path li:nth-child(1){border-left-width:.2rem}.cfx-path li:nth-child(2){border-left-width:.4rem}.cfx-path li:nth-child(3){border-left-width:.6rem}.cfx-path li:nth-child(4){border-left-width:.8rem}
+  .cfx-word-as{font-size:2.6rem;white-space:normal}
+  .cfx-word-voice{white-space:normal}
+}
+/* 12/19 Beyond：言葉は線の上に */
+.cfx-path li{padding:0 0 2rem;border-top:0;border-bottom:.4rem solid var(--c)}
+.cfx-path li:nth-child(1){margin-top:13.5rem}
+@media (max-width:767px){.cfx-path li{padding:0 0 0 2rem;border-bottom:0}}
+/* 12/19 言葉と関係性：ひとことは左そろえ */
+.cfx-word-label,.cfx-word-say{text-align:left}
+/* 12/19 言葉と関係性：まとめの文も左、2列の間を詰める */
+.cfx-word-key{text-align:left}
+.cfx-word-cols{grid-template-columns:repeat(2,max-content)}
+.cfx-word-cols>div{padding:4rem 6.4rem 0 0}
+.cfx-word-cols>div+div{padding-left:6.4rem}
+/* 12/19 Beyond：段々を上へ */
+.cfx-path-wrap{margin-top:6.4rem}
+.cfx-path-wrap .cfx-path{padding:6.4rem 0 8rem}
+/* 12/19 Program：横に並べ、色の濃さ（薄い→濃い）で個人からチームへ */
+.cf-ladder{gap:0;align-items:stretch}
+.cf-rung,.cf-rung:nth-child(n){margin-top:0;padding:3.2rem 2.8rem 4rem;border:0;--index-color:#00745F}
+.cf-rung::before{content:none}
+.cf-grow{margin-top:3.2rem}
+.cf-rung:nth-child(1){background:#EEF7F5}.cf-rung:nth-child(2){background:#D3ECE6}.cf-rung:nth-child(3){background:#AADBCF}.cf-rung:nth-child(4){background:#7DC7B5}
+.cf-rung .rp-step-kind{color:#4F6F68}
+@media (max-width:767px){
+  .cfx-word-cols{grid-template-columns:1fr}
+  .cfx-word-cols>div,.cfx-word-cols>div+div{padding:3.2rem 0 0}
+  .cfx-path-wrap{margin-top:4.8rem}
+  .cfx-path-wrap .cfx-path{padding:4.8rem 0}
+  .cf-rung,.cf-rung:nth-child(n){padding:2.4rem 2rem 2.8rem;border:0}
+}
+/* 12/19 Program：緑をやめ、白→黒のひと続きのグラデーション */
+.cf-ladder{background:linear-gradient(to right,#F4F4F4 0,#F4F4F4 6%,#DCDCDC 37.5%,#ABABAB 62.5%,#3C3C3C 90%,#303030 100%)}
+.cf-rung:nth-child(n){background:none;--index-color:var(--color-base)}
+.cf-rung .rp-step-kind{color:#5A5A5A}
+.cf-rung .rp-step-desc{color:var(--color-base)}
+.cf-rung:nth-child(4),.cf-rung:nth-child(4) .rp-step-desc,.cf-rung:nth-child(4) .rp-step-title{color:#fff;--index-color:#fff}
+.cf-rung:nth-child(4) .rp-step-kind{color:#CFCFCF}
+@media (max-width:767px){
+  .cf-ladder{background:linear-gradient(to bottom,#F4F4F4 0,#F4F4F4 6%,#DCDCDC 37.5%,#ABABAB 62.5%,#3C3C3C 90%,#303030 100%)}
+}
+/* 12/19 Program：朱色のひと続きのグラデーション（薄い→濃い） */
+.cf-ladder{background:linear-gradient(to right,#FEF3F0 0,#FEF3F0 6%,#FDD9D1 37.5%,#F8A796 62.5%,#E24A33 78%,#CC3A22 100%)}
+.cf-rung:nth-child(4) .rp-step-kind{color:#FFE3DC}
+@media (max-width:767px){.cf-ladder{background:linear-gradient(to bottom,#FEF3F0 0,#FEF3F0 6%,#FDD9D1 37.5%,#F8A796 62.5%,#E24A33 78%,#CC3A22 100%)}}
 .l-footer-copy,.l-footer-mark small{color:#767676}
 .l-footer-note{margin-top:2.4rem;font-size:1.4rem;letter-spacing:var(--tracking-base);color:var(--color-smoke)}
 .l-footer-note a,.l-footer-bottom a{text-decoration:underline;text-underline-offset:.2em}
@@ -843,6 +1120,7 @@ ul{list-style:none;margin:0;padding:0}
 
   <main>
     <section class="rp-hero">
+      <div class="cfx-photo is-hero" style="--o:.4" aria-hidden="true"><img src="/img/cf_team.webp" fetchpriority="high" srcset="/img/cf_team-sm.webp 800w, /img/cf_team.webp 2000w" sizes="(max-width:767px) 100vw, 70vw" alt=""></div>
       <h1 class="svc-title"><span class="svc-eyebrow"><span class="svc-en">Team Sports</span>チームスポーツに特化した<br class="sp">コミュニケーショントレーニング</span><span class="svc-name">CROSS FIELD.</span><span class="svc-kana">クロスフィールド</span></h1>
       <p class="dots">…</p>
       <p class="rp-copy c-colorful">コミュニケーションも、<br class="sp">トレーニングだ。</p>
@@ -851,17 +1129,20 @@ ul{list-style:none;margin:0;padding:0}
           <p class="rp-lead"><strong>選手同士、指導者と選手。</strong><br>互いを理解し、尊重し、一人ひとりの力をチームの力につなげていく。<br>部活動やクラブチームのための、コミュニケーショントレーニングです。</p>
           <a class="c-button" href="#contact">無料相談を申し込む<span class="c-button-icon"><svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         </div>
-        <img class="cf-hero-illust" src="/img/card_team.webp" fetchpriority="high" srcset="/img/card_team-sm.webp 800w, /img/card_team.webp 1345w" sizes="(max-width:767px) 75vw, 40vw" alt="" width="1345" height="840">
       </div>
       <svg class="c-separator" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="--sep:var(--color-white)"><path d="M0 80V64C240 22 480 0 720 0s480 22 720 64v16Z"/></svg>
     </section>
 
     <section class="rp-sec is-white" id="why">
-      <div class="rp-why">
-        <div>
+      <div class="cfx-alone">
+        <div class="cfx-alone-img" aria-hidden="true"><img src="/img/cf_alone.webp" srcset="/img/cf_alone-sm.webp 800w, /img/cf_alone.webp 2000w" sizes="(max-width:767px) 100vw, 70vw" alt="" loading="lazy"></div>
+        <div class="cfx-alone-head">
           <p class="page-balloon on-white">Why</p>
-          <h2 class="rp-h2">チームの力は、<br>個人の能力だけでは<br>決まらないと考えています。</h2>
+          <h2 class="rp-h2">チームの力は、<br>個人の能力だけでは<br>決まらない。</h2>
         </div>
+      </div>
+      <div class="rp-why">
+        <div></div>
         <div class="rp-why-body">
           <p><strong class="c-strong">技術を磨く。身体を鍛える。戦術を学ぶ。</strong><br>では、仲間とのコミュニケーションは、どうでしょうか。</p>
           <p>優れた選手がそろっていても、チームとして思うような力を発揮できないことがあります。一方で、互いの強みを活かし合い、個人の能力だけでは生み出せない力を発揮するチームもあります。</p>
@@ -871,61 +1152,57 @@ ul{list-style:none;margin:0;padding:0}
           <p>コミュニケーションも、技術や身体能力と同じように、トレーニングによって高めていくことができると考えています。</p>
         </div>
       </div>
-      <div class="tm" role="img" aria-label="チームの力を高めるトレーニング。技術・身体・メンタル・コミュニケーションの4つ。CROSS FIELD. はコミュニケーションを受け持ち、一人ひとりの力をチームの力へつなげる、という図">
-        <p class="tm-cap">チームの力を高めるトレーニング</p>
-        <ul class="cf4">
-          <li><small>TECHNICAL</small><b>技術</b></li>
-          <li><small>PHYSICAL</small><b>身体</b></li>
-          <li><small>MENTAL</small><b>メンタル</b></li>
-          <li class="is-cf"><small>COMMUNICATION</small><b>コミュニ<br class="sp">ケーション</b><em>CROSS FIELD.</em></li>
+      <div class="cfx-sum" role="img" aria-label="技術、身体、メンタル、そしてコミュニケーション。技術・身体・メンタルに、コミュニケーションを加えて、チームの力を最大限に高める、という図">
+        <ul class="cfx-sum-list">
+          <li><b>TECHNICAL</b><span>技術</span></li>
+          <li><b>PHYSICAL</b><span>身体</span></li>
+          <li><b>MENTAL</b><span>メンタル</span></li>
+          <li class="is-cf"><b>COMMUNICATION</b><span>コミュニケーション</span></li>
         </ul>
-        <span class="tm-down" aria-hidden="true"></span>
-        <div class="tm-out"><b class="is-en">TEAM PERFORMANCE</b><span>一人ひとりの力を、チームの力へ。</span></div>
-        <p class="tm-note">指導者やトレーナーの皆さんと一緒に、コミュニケーションの面から、チームの力を高めていきます。</p>
+        <p class="cfx-sum-total"><b>TEAM PERFORMANCE</b><span>チームの力を、最大限に。</span></p>
       </div>
       <svg class="c-separator" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V64C240 22 480 0 720 0s480 22 720 64v16Z"/></svg>
     </section>
 
     <section class="rp-sec" id="team">
+      <div class="cfx-photo is-wide" style="--o:.55" aria-hidden="true"><img src="/img/cf_talk.webp" srcset="/img/cf_talk-sm.webp 800w, /img/cf_talk.webp 2000w" sizes="(max-width:767px) 100vw, 70vw" alt="" loading="lazy"></div>
       <h2 class="c-title is-wrap"><span class="c-title-en c-colorful">Relationship</span><span class="c-title-ja">言葉と関係性</span></h2>
       <p class="dots">…</p>
       <p class="rp-key is-first">同じ言葉でも、<br>関係性によって伝わり方は変わる。</p>
-      <div class="wd">
-        <p class="wd-say"><small>仲間からのひとこと</small><b>「もっと周りを見たほうがいいよ」</b></p>
-        <svg class="wd-branch" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V32M0.5 64V32H99.5V64"/></svg>
-        <div class="wd-cols">
-          <div class="wd-col">
-            <p class="wd-if">信頼関係が十分でないとき</p>
-            <p class="wd-as">批判として受け取る</p>
-            <p class="wd-voice">「なんで、そんなことを<br class="sp">言われないといけないんだ」</p>
-            <p class="wd-then">反発や、萎縮につながることも。</p>
+      <div class="cfx-word">
+        <p class="cfx-word-label">たとえば、このひとこと。</p>
+        <p class="cfx-word-say">「もっと周りを<br class="sp">見たほうがいいよ」</p>
+        <div class="cfx-word-cols">
+          <div class="is-low">
+            <p class="cfx-word-if">信頼関係が十分でないとき</p>
+            <p class="cfx-word-as">批判として受け取る</p>
+            <p class="cfx-word-voice"><span class="u-ib">「なんで、そんなことを</span><span class="u-ib">言われないといけないんだ」</span></p>
           </div>
-          <div class="wd-col is-good">
-            <p class="wd-if">信頼関係が築かれているとき</p>
-            <p class="wd-as">アドバイスとして受け取る</p>
-            <p class="wd-voice">「そうか、次はもっと<br class="sp">意識してみよう」</p>
-            <p class="wd-then">相談や、次のプレーにつながることも。</p>
+          <div class="is-high">
+            <p class="cfx-word-if">信頼関係が築かれているとき</p>
+            <p class="cfx-word-as">アドバイスとして受け取る</p>
+            <p class="cfx-word-voice">「そうか、次はもっと意識してみよう」</p>
           </div>
         </div>
-        <p class="wd-foot">信頼関係があれば、どんな言い方をしてもよいわけではありません。<br class="pc">自分の考えを伝えることも、相手の気持ちを尊重することも大切です。</p>
-        <p class="wd-key">相手に届く伝え方と、<br class="sp">互いに伝え合える関係性。<br>その両方を育てていきます。</p>
+        <p class="cfx-word-key">相手に届く伝え方と、<br class="sp">互いに伝え合える関係性。<br>その両方を育てていきます。</p>
       </div>
       <svg class="c-separator" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="--sep:var(--color-white)"><path d="M0 80V64C240 22 480 0 720 0s480 22 720 64v16Z"/></svg>
     </section>
 
     <section class="rp-sec is-white" id="strengths">
+      <div class="cfx-photo is-wide" style="--o:.55" aria-hidden="true"><img src="/img/cf_highfive.webp" srcset="/img/cf_highfive-sm.webp 800w, /img/cf_highfive.webp 2000w" sizes="(max-width:767px) 100vw, 70vw" alt="" loading="lazy"></div>
       <h2 class="c-title is-wrap"><span class="c-title-en c-colorful">Strengths</span><span class="c-title-ja">一人ひとりの強み</span></h2>
       <p class="dots">…</p>
       <p class="rp-key is-first">個の力の足し算から、<br class="sp">掛け算へ。</p>
       <p class="cf-pair">自分にできないことを、<br class="sp">仲間ができる。<br>仲間にできないことを、<br class="sp">自分ができる。</p>
       <p class="rp-lead">競技の上手さだけでなく、一人ひとりが持つ強みに目を向ける。<br class="pc">互いの強みを知り、尊重し、活かし合うことで、チームとしてできることが広がっていきます。</p>
-      <ul class="roles">
-        <li>プレーで<br>引っ張る</li>
-        <li>仲間を<br>励ます</li>
-        <li>冷静に<br>状況を判断する</li>
-        <li>チームを<br>明るくする</li>
-        <li>周りを見て<br>支える</li>
-        <li>仲間の声に<br>耳を傾ける</li>
+      <ul class="cfx-roles">
+        <li>プレーで引っ張る</li>
+        <li>仲間を励ます</li>
+        <li>冷静に状況を判断する</li>
+        <li>チームを明るくする</li>
+        <li>周りを見て支える</li>
+        <li>仲間の声に耳を傾ける</li>
       </ul>
       <svg class="c-separator" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V64C240 22 480 0 720 0s480 22 720 64v16Z"/></svg>
     </section>
@@ -944,26 +1221,35 @@ ul{list-style:none;margin:0;padding:0}
           <p><strong class="c-strong">チームの力を高めるとともに、一人ひとりのこれからの人生にも活きる学びを。</strong><br>そんな想いを、CROSS FIELD. に込めています。</p>
         </div>
       </div>
-      <div class="bs" role="img" aria-label="スポーツを通じて学んだ関わり方が、大学・学び、仕事・組織、人間関係へとつながっていく、という図">
-        <p class="bs-from">チームスポーツ</p>
-        <svg class="wd-branch bs-branch" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V32M0.5 64V32H99.5V64M50 32V64"/></svg>
-        <ul class="bs-to"><li>大学・学び</li><li>仕事・組織</li><li>人間関係</li></ul>
-        <p class="bs-cap">スポーツを通じて学んだ関わり方が、<br class="sp">さまざまな場面へとつながっていく。</p>
+      <div class="cfx-path-wrap">
+      <div class="cfx-photo is-band" style="--o:.32" aria-hidden="true"><img src="/img/cf_beyond.webp" srcset="/img/cf_beyond-sm.webp 800w, /img/cf_beyond.webp 2000w" sizes="(max-width:767px) 100vw, 70vw" alt="" loading="lazy"></div>
+      <div class="cfx-path" role="img" aria-label="チームスポーツで学んだ関わり方が、大学・学び、仕事・組織、人とのつながりへと広がっていく、という図">
+        <ol>
+          <li class="is-from">チームスポーツ</li>
+          <li>大学・学び</li>
+          <li>仕事・組織</li>
+          <li>人とのつながり</li>
+        </ol>
+      </div>
       </div>
       <svg class="c-separator" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="--sep:var(--color-white)"><path d="M0 80V64C240 22 480 0 720 0s480 22 720 64v16Z"/></svg>
     </section>
 
     <section class="rp-sec is-white" id="program">
+      <div class="cfx-photo " style="--o:.3" aria-hidden="true"><img src="/img/cf_practice.webp" srcset="/img/cf_practice-sm.webp 800w, /img/cf_practice.webp 2000w" sizes="(max-width:767px) 100vw, 70vw" alt="" loading="lazy"></div>
       <h2 class="c-title is-wrap"><span class="c-title-en c-colorful">Program</span><span class="c-title-ja">トレーニング内容</span></h2>
       <p class="dots">…</p>
-      <div class="rp-steps is-2">
-        <div class="rp-step"><p class="rp-step-no">01</p><h3 class="rp-step-title">知る</h3><p class="rp-step-kind">Understanding</p><p class="rp-step-desc"><strong>自分を知る。仲間を知る。</strong><br>考え方や感じ方、コミュニケーションの違いを知り、自分自身と仲間への理解を深めます。</p></div>
-        <div class="rp-step"><p class="rp-step-no">02</p><h3 class="rp-step-title">伝え合う</h3><p class="rp-step-kind">Communication</p><p class="rp-step-desc"><strong>自分の考えを、相手に届く言葉で。</strong><br>声かけや指示、アドバイス、相談など、スポーツの場面を通じて、相手に届く伝え方や受け取り方を学びます。</p></div>
-        <div class="rp-step"><p class="rp-step-no">03</p><h3 class="rp-step-title">活かし合う</h3><p class="rp-step-kind">Teamwork</p><p class="rp-step-desc"><strong>互いの強みを、チームの力へ。</strong><br>一人ひとりの強みや役割を知り、互いを尊重しながら、協力できる関係性をつくります。</p></div>
-        <div class="rp-step"><p class="rp-step-no">04</p><h3 class="rp-step-title">実践する</h3><p class="rp-step-kind">Practice</p><p class="rp-step-desc"><strong>学んだことを、日々のプレーへ。</strong><br>練習や試合で実践し、振り返りながら、チームのコミュニケーションを高めていきます。</p></div>
+      <div class="cf-grow">
+        <ol class="cf-ladder">
+          <li class="cf-rung"><p class="rp-step-no">01</p><h3 class="rp-step-title">知る</h3><p class="rp-step-kind">Understanding</p><p class="rp-step-desc"><strong>自分を知る。仲間を知る。</strong><br>考え方や感じ方、コミュニケーションの違いを知り、自分自身と仲間への理解を深めます。</p></li>
+          <li class="cf-rung"><p class="rp-step-no">02</p><h3 class="rp-step-title">伝え合う</h3><p class="rp-step-kind">Communication</p><p class="rp-step-desc"><strong>自分の考えを、相手に届く言葉で。</strong><br>声かけや指示、アドバイス、相談など、スポーツの場面を通じて、相手に届く伝え方や受け取り方を学びます。</p></li>
+          <li class="cf-rung"><p class="rp-step-no">03</p><h3 class="rp-step-title">活かし合う</h3><p class="rp-step-kind">Teamwork</p><p class="rp-step-desc"><strong>互いの強みを、チームの力へ。</strong><br>一人ひとりの強みや役割を知り、互いを尊重しながら、協力できる関係性をつくります。</p></li>
+          <li class="cf-rung"><p class="rp-step-no">04</p><h3 class="rp-step-title">実践する</h3><p class="rp-step-kind">Practice</p><p class="rp-step-desc"><strong>学んだことを、日々のプレーへ。</strong><br>練習や試合で実践し、振り返りながら、チームのコミュニケーションを高めていきます。</p></li>
+        </ol>
+        
       </div>
       <div class="cf-style">
-        <h3 class="cf-style-h">チームに合わせた取り組み方</h3>
+        <h3 class="cf-style-h"><span class="u-ib">取り組み方は、</span><span class="u-ib">チームに合わせて。</span></h3>
         <dl class="cf-style-list">
           <div><dt>単発トレーニング</dt><dd>体験やワークを通じて、コミュニケーションの違いや互いの強みを学びます。</dd></div>
           <div><dt>継続トレーニング</dt><dd>複数回のトレーニングを通じて、学びと実践を繰り返します。</dd></div>
@@ -974,9 +1260,10 @@ ul{list-style:none;margin:0;padding:0}
     </section>
 
     <section class="rp-sec" id="for">
+      <div class="cfx-photo is-wide" style="--o:.42" aria-hidden="true"><img src="/img/cf_joy.webp" srcset="/img/cf_joy-sm.webp 800w, /img/cf_joy.webp 2000w" sizes="(max-width:767px) 100vw, 70vw" alt="" loading="lazy"></div>
       <h2 class="c-title is-wrap"><span class="c-title-en c-colorful">For Teams</span><span class="c-title-ja">こんなチームに</span></h2>
       <p class="dots">…</p>
-      <ul class="rp-for">
+      <ul class="cfx-for">
         <li>選手同士の声かけや<br class="pc">連携を増やしたい</li>
         <li>指導者の想いや考えを、<br class="pc">選手にもっと伝えたい</li>
         <li>選手が自分の考えを<br class="pc">伝えられるチームにしたい</li>
@@ -993,13 +1280,25 @@ ul{list-style:none;margin:0;padding:0}
         <li><p class="rp-flow-no">STEP 3</p><p class="rp-flow-title">トレーニングの実施</p><p class="rp-flow-desc">選手や指導者の皆さんと一緒に取り組みます。</p></li>
         <li><p class="rp-flow-no">STEP 4</p><p class="rp-flow-title">振り返り</p><p class="rp-flow-desc">得られた気づきを、日々の練習や試合での実践につなげます。</p></li>
       </ol>
-      <p class="rp-note"><strong>料金について</strong><br>トレーニングの内容や実施回数、チームの人数に応じて、個別にお見積りします。</p>
+      <div class="cf-price">
+        <h3 class="cf-price-h">料金について</h3>
+        <p class="cf-price-main">トレーニングの内容や実施回数、<br class="pc">チームの人数に応じて、個別にお見積りします。</p>
+        <div class="cf-price-kids">
+        <div class="cf-price-edu">
+          <p><strong>中学校・高校の部活動、地域のクラブチームにおいては、</strong><br>スポーツを通じて、これからの人生にも活かせるコミュニケーションを学んでほしいという想いから、教育支援の一環として取り組んでいます。</p>
+          <p>学校やチームの活動状況、ご予算に応じて、無理なく取り組めるプログラムをご提案します。</p>
+          <p class="cf-price-cta">まずはお気軽にご相談ください。</p>
+        </div>
+        <figure class="cf-kids" aria-hidden="true"><img src="/img/cf_kids.webp" srcset="/img/cf_kids-sm.webp 800w, /img/cf_kids.webp 1400w" sizes="(max-width:767px) 100vw, 36rem" alt="" loading="lazy"></figure>
+        </div>
+      </div>
     </section>
   </main>
 </div>
 
 <div class="footer-sep" aria-hidden="true"><svg class="c-separator" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 80V64C240 22 480 0 720 0s480 22 720 64v16Z"/></svg></div>
 <footer class="l-footer" id="contact">
+      <div class="cfx-photo " style="--o:.4" aria-hidden="true"><img src="/img/cf_huddle.webp" srcset="/img/cf_huddle-sm.webp 800w, /img/cf_huddle.webp 2000w" sizes="(max-width:767px) 100vw, 70vw" alt="" loading="lazy"></div>
   <h2 class="c-title"><span class="c-title-en c-colorful">Contact</span><span class="c-title-ja">お問い合わせ</span></h2>
   <p class="cf-contact-copy">まずは、チームのことを<br>聞かせてください。</p>
   <p class="cf-contact-text">どんなチームにしていきたいのか。<br>選手たちに、どんな経験をしてほしいのか。<br>指導者の皆さんの想いを伺いながら、一緒に考えていきます。</p>
