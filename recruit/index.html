@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://onex-ri.jp/og/recruit.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="darehoshi Design. 人の人生と、企業の未来。その両方を大切にする採用。">
+<meta property="og:image:alt" content="darehoshi Design. だれが、ほしいか。言葉にできていますか。">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -664,6 +664,111 @@ ul{list-style:none;margin:0;padding:0}
 .svc-kana{display:block;margin-top:1.6rem;font-size:2rem;font-weight:500;line-height:1.3;letter-spacing:.1em;color:var(--color-smoke)}@media (max-width:767px){.svc-kana{margin-top:1rem;font-size:1.5rem}}
 /* 12/17 本人：Service の見出しの書体（Roboto Slab）を、メニュー・絞りこみ・分類のラベルにも */.l-nav-link.is-2line b{font-family:var(--font-slab);font-weight:800;letter-spacing:.02em}.jp-filter button{font-family:"Roboto Slab",Inter,"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-weight:800;letter-spacing:.02em}.journal-tag{font-family:"Roboto Slab",Inter,"Noto Sans JP",sans-serif;font-weight:800;letter-spacing:.02em}.jn-tag{font-family:"Roboto Slab",Inter,"Noto Sans JP",sans-serif;font-weight:800;letter-spacing:.02em}
 .consult-note{margin-top:3.2rem;font-size:1.5rem;line-height:1.9;font-weight:500}.consult-note a{font-weight:700;text-decoration:underline;text-underline-offset:.3em;white-space:nowrap}@media (max-width:767px){.consult-note{margin-top:2.4rem;font-size:1.5rem}}
+/* ===== 12/19 darehoshi Design. 作り直し（箱をやめ、文字と余白で） ===== */
+.u-ib{display:inline-block}
+.dh-copy{font-size:clamp(4rem,5.4vw,7.2rem);font-weight:900;line-height:1.35;letter-spacing:-.01em}
+.dh-sub{margin-top:3.2rem;font-size:clamp(2.2rem,2.4vw,3.2rem);color:var(--color-base)}
+.dh-sub b{font-weight:inherit}
+/* Why：6つの段階は箱をやめ、上をひと続きの線でつなぐ */
+.rp-chain{position:relative;gap:0 3.2rem;margin-top:9.6rem;padding-top:4rem}
+.rp-chain::before{content:"";position:absolute;left:0;right:0;top:0;height:.4rem;background:linear-gradient(90deg,var(--color-01),var(--color-02),var(--color-03),var(--color-04),var(--color-05),var(--color-06))}
+.rp-chain li{padding:0;background:none;border:0;border-radius:0}
+.rp-chain li::before{content:"";position:absolute;left:0;top:-4.5rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--index-color);box-shadow:0 0 0 .4rem var(--color-white)}
+.rp-chain-no{font-size:2.2rem;font-weight:800}
+.rp-chain-title{margin-top:1.2rem;font-size:2.2rem;font-weight:900}
+.rp-chain-desc{margin-top:1.2rem;font-size:1.5rem;color:var(--color-base)}
+/* Service：6つは箱をやめ、番号・名前・説明の横並びの行に */
+.rp-steps{display:block;margin-top:6.4rem;border-bottom:1px solid #D6D6D6}
+.rp-step{display:grid;grid-template-columns:11rem minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"no title desc" "no kind desc";column-gap:4rem;align-items:start;padding:4rem 0;background:none;border:0;border-top:1px solid #D6D6D6;border-radius:0}
+.rp-step .rp-step-no{grid-area:no;font-size:6.4rem;font-weight:800}
+.rp-step .rp-step-title{grid-area:title;margin:0;font-size:clamp(2.4rem,2.4vw,3.2rem);font-weight:900}
+.rp-step .rp-step-kind{grid-area:kind;margin-top:1.2rem;font-size:1.5rem}
+.rp-step .rp-step-desc{grid-area:desc;margin:0;font-size:1.7rem}
+/* For：グレーの箱をやめ、太い文字の一覧に */
+.rp-for{grid-template-columns:repeat(2,max-content);gap:4.8rem 12rem;margin-top:6.4rem}
+.rp-for li{padding:0;background:none;border-radius:0;font-size:clamp(2.2rem,2.2vw,3rem);font-weight:900;line-height:1.5;letter-spacing:-.01em}
+/* Price：箱をやめる */
+.rp-price{grid-template-columns:1.1fr 1fr;gap:9.6rem;margin-top:6.4rem}
+.rp-price-box{padding:0;background:none;border:0;border-radius:0}
+.rp-price-en{font-size:1.6rem;color:var(--color-01)}
+.rp-price-box+.rp-price-box .rp-price-en{color:var(--color-02)}
+.rp-price-name{font-size:3.2rem;font-weight:900}
+.rp-price-num{margin-top:2.4rem;font-size:clamp(6.4rem,6.4vw,9.6rem);font-weight:900;letter-spacing:-.03em}
+.rp-price-num small{display:inline-block;white-space:nowrap;letter-spacing:0}
+.rp-price-desc{margin-top:2.4rem;font-size:1.7rem}
+.rp-price-list{margin-top:2.4rem;border-top:1px solid #D6D6D6}
+.rp-price-list li{padding:2.4rem 0;border-bottom:1px solid #D6D6D6;font-size:1.8rem}
+.rp-price-list li:last-child{border-bottom:1px solid #D6D6D6}
+.rp-price-list b{font-size:4rem;font-weight:900}
+@media (max-width:767px){
+  .dh-copy{font-size:3.4rem}
+  .dh-sub{font-size:2rem}
+  .rp-chain{grid-template-columns:1fr;gap:3.2rem;margin-top:5.6rem;padding:0 0 0 3.2rem}
+  .rp-chain::before{right:auto;bottom:0;width:.4rem;height:auto;background:linear-gradient(180deg,var(--color-01),var(--color-02),var(--color-03),var(--color-04),var(--color-05),var(--color-06))}
+  .rp-chain li::before{left:-3.7rem;top:.4rem}
+  .rp-step{grid-template-columns:6.4rem minmax(0,1fr);grid-template-areas:"no title" "no kind" "desc desc";column-gap:1.6rem;padding:3.2rem 0}
+  .rp-step .rp-step-no{font-size:4rem}
+  .rp-step .rp-step-desc{margin-top:1.6rem;font-size:1.5rem}
+  .rp-for{grid-template-columns:1fr;gap:3.2rem;margin-top:4rem}
+  .rp-for li{font-size:2rem}
+  .rp-price{grid-template-columns:1fr;gap:6.4rem}
+  .rp-price-num{font-size:5.6rem}
+  .rp-price-list b{font-size:3rem}
+}
+/* 12/19 料金の「円」を数字に合わせて小さく／Service の行を詰める／インタビューで一緒に */
+.yen{font-size:.5em;margin-left:.08em;letter-spacing:0}
+.rp-price-list .yen{font-size:.55em}
+.rp-step{padding:2.4rem 0;column-gap:3.2rem}
+.rp-step .rp-step-no{font-size:5.2rem}
+.rp-steps{margin-top:4.8rem}
+.dh-how{margin-top:3.2rem;padding-left:2.4rem;border-left:.4rem solid var(--color-02)}
+.dh-how strong{font-size:2rem;font-weight:900}
+@media (max-width:767px){.rp-step{padding:2.4rem 0}.rp-step .rp-step-no{font-size:3.6rem}.dh-how strong{font-size:1.8rem}}
+/* 12/19 共通言語の一文：箱をやめ、大きな文字だけに */
+.rp-state{padding:0;margin-block:1.6rem;background:none;border:0;border-radius:0;font-size:clamp(2.4rem,2.2vw,3rem) !important;font-weight:900;line-height:1.6}
+@media (max-width:767px){.rp-state{font-size:2.2rem !important}}
+/* 12/19 進め方：箱をやめ、文字と矢印だけで */
+.rp-flow{gap:0 6.4rem;margin-top:5.6rem}
+.rp-flow li{position:relative;padding:0;background:none;border:0;border-radius:0}
+.rp-flow li:not(:last-child)::after{content:"→";position:absolute;right:-4.6rem;top:2.6rem;font-family:var(--font-red-hat);font-size:2.4rem;line-height:1;color:#B5B5B5}
+.rp-flow-no{font-size:1.6rem;font-weight:800;color:var(--color-01)}
+.rp-flow-title{margin-top:1rem;font-size:clamp(2.2rem,2vw,2.8rem);font-weight:900}
+.rp-flow-desc{margin-top:1.2rem;font-size:1.6rem;color:var(--color-base)}
+@media (max-width:767px){
+  .rp-flow{gap:3.2rem;margin-top:4rem}
+  .rp-flow li:not(:last-child)::after{content:none}
+  .rp-flow-title{font-size:2.2rem}
+  .rp-flow-desc{font-size:1.5rem}
+}
+/* 12/19 Service の6つを詰める（1画面でなるべく見えるように）／進め方の矢印を外す */
+.rp-step{grid-template-columns:8rem minmax(0,.9fr) minmax(0,1.5fr);column-gap:3.2rem;padding:1.8rem 0;align-items:center}
+.rp-step .rp-step-no{font-size:4rem;align-self:center}
+.rp-step .rp-step-title{font-size:2.4rem}
+.rp-step .rp-step-kind{margin-top:.4rem;font-size:1.3rem}
+.rp-step .rp-step-desc{font-size:1.5rem;line-height:1.8}
+.rp-steps{margin-top:4rem}
+.rp-flow li:not(:last-child)::after{content:none}
+@media (max-width:767px){
+  .rp-step{grid-template-columns:5.2rem minmax(0,1fr);padding:2rem 0;align-items:start}
+  .rp-step .rp-step-no{font-size:3.2rem;align-self:start}
+  .rp-step .rp-step-title{font-size:2rem}
+  .rp-step .rp-step-desc{margin-top:1.2rem}
+}
+/* 12/19 背景の写真：各部分のいちばん後ろに置き、文字の側へ白く溶かす（本人選定。出どころは darehoshi_写真/素材の出どころ.md） */
+.rp-hero,.rp-sec{isolation:isolate}
+.dh-photo{position:absolute;top:0;right:0;z-index:-1;width:62%;height:72rem;opacity:var(--o,.4);pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 35%,transparent 100%)}
+.dh-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 50%)}
+.dh-photo.is-hero{top:0;bottom:0;width:66%;height:auto;-webkit-mask-image:radial-gradient(ellipse 100% 90% at 100% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 100% 90% at 100% 40%,#000 40%,transparent 100%)}
+.dh-photo.is-left{left:0;right:auto;width:48%;height:84rem;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 0 0,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 100% 100% at 0 0,#000 35%,transparent 100%)}
+.dh-svc{position:relative;isolation:isolate;margin-top:16rem;padding-top:4rem}
+.dh-svc>.c-title{margin-top:0!important}
+.dh-svc .dh-photo{top:-8rem;right:calc(var(--spacing-m)*-1);width:66%;height:64rem;-webkit-mask-image:radial-gradient(ellipse 100% 60% at 100% 50%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 100% 60% at 100% 50%,#000 35%,transparent 100%)}
+@media (max-width:767px){
+  .dh-photo,.dh-photo.is-hero,.dh-photo.is-left{left:0;right:0;width:100%;height:44rem;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent);mask-image:linear-gradient(to bottom,#000 30%,transparent)}
+  .dh-photo{opacity:calc(var(--o,.4)*.8)}
+  .dh-svc{margin-top:9.6rem;padding-top:2.4rem}
+  .dh-svc .dh-photo{top:-4rem;left:calc(var(--spacing-m)*-1);right:calc(var(--spacing-m)*-1);width:auto;height:40rem;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 45%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 45%,transparent)}
+}
 .l-footer-copy,.l-footer-mark small{color:#767676}
 .l-footer-note{margin-top:2.4rem;font-size:1.4rem;letter-spacing:var(--tracking-base);color:var(--color-smoke)}
 .l-footer-note a,.l-footer-bottom a{text-decoration:underline;text-underline-offset:.2em}
@@ -711,11 +816,12 @@ ul{list-style:none;margin:0;padding:0}
 
   <main>
     <section class="rp-hero">
+      <div class="dh-photo is-hero" style="--o:.42" aria-hidden="true"><img src="/img/dh_hero.webp" srcset="/img/dh_hero-sm.webp 800w, /img/dh_hero.webp 1280w" sizes="(max-width:767px) 100vw, 70vw" alt=""></div>
       <h1 class="svc-title"><span class="svc-eyebrow"><span class="svc-en">Recruitment</span>人材要件の明確化・設計支援</span><span class="svc-name">darehoshi Design.</span><span class="svc-kana">ダレホシデザイン</span></h1>
       <p class="dots">…</p>
-      <p class="rp-copy c-colorful">人の人生と、<br class="sp">企業の未来。<br>その両方を<br class="sp">大切にする採用。</p>
-      <p class="rp-sub">会社のことを知り、<br class="sp">一緒に働きたい人を描く。</p>
-      <p class="rp-lead">会社の皆さんと一緒に、採用のあり方を考え、かたちにしていきます。</p>
+      <p class="rp-copy dh-copy"><span class="u-ib">だれが、ほしいか。</span><br><span class="u-ib">言葉にできていますか。</span></p>
+      <p class="rp-sub dh-sub"><span class="u-ib">あなたの会社で輝ける人を、</span><span class="u-ib">一緒に考える。</span></p>
+      <p class="rp-lead">人の人生と、企業の未来。その両方を大切にしながら、<br class="pc">経営・人事・現場の皆さんと、出会いをデザインしていきます。</p>
       <a class="c-button" href="#contact">無料相談を申し込む<span class="c-button-icon"><svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <svg class="c-separator" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="--sep:var(--color-white)"><path d="M0 80V64C240 22 480 0 720 0s480 22 720 64v16Z"/></svg>
     </section>
@@ -729,17 +835,16 @@ ul{list-style:none;margin:0;padding:0}
         <div class="rp-why-body">
           <p>人は、人生の多くの時間を、仕事で関わる人たちと過ごしています。</p>
           <p>だからこそ、誰と働くのか、どのような環境で働くのか、そこでどのような関係性を築くのかを、大切にしたいと考えています。</p>
-          <p>共に働く時間を有意義に過ごすためにも、一人ひとりが自分らしさを表現し、実現したいことに向かって歩んでいくためにも、互いを理解することが必要です。</p>
           <p><strong class="c-strong">企業には、実現したい未来がある。</strong><br><strong class="c-strong">一人ひとりにも、実現したい未来がある。</strong></p>
-          <p>人と企業が互いを理解し、共に過ごす時間を豊かにしながら、それぞれが実現したい未来に向かって歩んでいく。</p>
+          <p>互いを理解し、自分らしさを発揮しながら、それぞれの未来に向かって歩んでいく。</p>
           <p>そんな出会いにつながる準備を、企業の皆さんと一緒に進めていきたいと考えています。</p>
         </div>
       </div>
       <ol class="rp-chain">
-        <li><p class="rp-chain-no">01</p><p class="rp-chain-title">お互いを知る</p><p class="rp-chain-desc">会社と働く人が、互いに大切にしていることや想いを知る。</p></li>
+        <li><p class="rp-chain-no">01</p><p class="rp-chain-title">お互いを知る</p><p class="rp-chain-desc">互いに大切にしていることや想いを知る。</p></li>
         <li><p class="rp-chain-no">02</p><p class="rp-chain-title">出会う</p><p class="rp-chain-desc">互いを理解したうえで、一緒に働くことを選ぶ。</p></li>
         <li><p class="rp-chain-no">03</p><p class="rp-chain-title">良い関係を<br>築く</p><p class="rp-chain-desc">互いの個性や強みを尊重する。</p></li>
-        <li><p class="rp-chain-no">04</p><p class="rp-chain-title">自分らしさを<br>発揮する</p><p class="rp-chain-desc">自分の強みや実現したいことを、仕事を通じて表現する。</p></li>
+        <li><p class="rp-chain-no">04</p><p class="rp-chain-title">自分らしさを<br>発揮する</p><p class="rp-chain-desc">仕事を通じて、自分の強みや想いを表現する。</p></li>
         <li><p class="rp-chain-no">05</p><p class="rp-chain-title">有意義な<br>時間を過ごす</p><p class="rp-chain-desc">共に働く時間が、豊かな時間になる。</p></li>
         <li><p class="rp-chain-no">06</p><p class="rp-chain-title">その先へ<br>広がる</p><p class="rp-chain-desc">良い関係性が、家族や友人、周囲の人たちへとつながっていく。</p></li>
       </ol>
@@ -748,45 +853,52 @@ ul{list-style:none;margin:0;padding:0}
     </section>
 
     <section class="rp-sec" id="process">
+      <div class="dh-photo is-left" style="--o:.34;--p:28% 40%" aria-hidden="true"><img src="/img/dh_mgmt.webp" srcset="/img/dh_mgmt-sm.webp 800w, /img/dh_mgmt.webp 1400w" sizes="(max-width:767px) 100vw, 50vw" alt="" loading="lazy"></div>
       <div class="rp-why rp-mgmt" id="management">
         <div>
           <p class="page-balloon">Management</p>
           <h2 class="rp-h2">採用を考えることは、<br>会社の未来を<br>考えること。</h2>
         </div>
         <div class="rp-why-body">
-          <p>少子化が進み、働き手が減っていく中で、自社に必要な人と出会うことは、これからさらに難しくなっていくと考えられます。</p>
-          <p>会社の成長を考えるうえで、人を大切にし、採用を経営の重要なテーマとして位置づけることが、ますます必要になっていきます。</p>
+          <p>働き手が減っていく中で、自社に必要な人と出会うことは、これからさらに難しくなっていくと考えられます。</p>
+          <p>人が辞めたから募集する。人が足りなくなったから採用する。</p>
+          <p>その場をしのぐ採用を繰り返していると、採用にかかる費用や時間、採用担当者や現場の負担も積み重なりやすくなります。</p>
+          <p>だからこそ、いざというときに、すぐに動き出せるように。</p>
           <p><strong class="c-strong">人が必要になってからではなく、</strong><br class="sp"><strong class="c-strong">必要になる前から。</strong></p>
           <ul class="rp-q">
             <li>どのような人に、来てほしいのか。</li>
             <li>どのような人と、一緒に働きたいのか。</li>
-            <li>どのような人と、<br class="sp">会社の未来をつくっていきたいのか。</li>
+            <li>どのような人と、<br class="sp">会社の未来をつくりたいのか。</li>
             <li>そして、なぜ、その人なのか。</li>
           </ul>
-          <p class="rp-state">経営者、採用担当者、現場で働く人が、<br class="pc">この問いに向き合い、言葉にして、<br class="pc"><strong>社内の共通言語</strong>にしておく。</p>
+          <p class="rp-state">経営・人事・現場がこの問いに向き合い、<br class="pc"><strong>社内の共通言語</strong>にしておく。</p>
           <p>採用活動を始めることと、採用に向き合える状態をつくっておくことは、違います。</p>
-          <p>日頃から自社を知り、一緒に働きたい人を言葉にしておくからこそ、出会ったときに、自分たちの想いや魅力を、自分たちの言葉で伝えられるのだと考えています。</p>
+          <p>日頃から自社を知り、一緒に働きたい人を言葉にしておくからこそ、出会ったときに、自分たちの想いや魅力を伝えられるのだと考えています。</p>
           <p class="rp-close">採用活動の支援から、<br class="sp">採用に向き合える組織づくりへ。</p>
         </div>
       </div>
 
-      <h2 id="service" class="c-title is-wrap" style="margin-top:16rem"><span class="c-title-en c-colorful">Service</span><span class="c-title-ja">一緒にすること</span></h2>
+      <div class="dh-svc">
+      <div class="dh-photo" style="--o:.42;--p:35% 70%" aria-hidden="true"><img src="/img/dh_service.webp" srcset="/img/dh_service-sm.webp 800w, /img/dh_service.webp 2000w" sizes="(max-width:767px) 100vw, 70vw" alt="" loading="lazy"></div>
+      <h2 id="service" class="c-title is-wrap"><span class="c-title-en c-colorful">Service</span><span class="c-title-ja">一緒にすること</span></h2>
       <p class="dots">…</p>
       <p class="rp-key is-first">誰を採用するか、の前に。<br>誰と未来をつくりたいか。</p>
-      <p class="rp-lead">自社を知り、一緒に働きたい人を描き、互いに大切にしていることが重なるところを見つける。<br class="pc">そこから、求人原稿や採用ページ、面接の設計へとつなげていきます。</p>
-      <div class="rp-steps">
-        <div class="rp-step"><p class="rp-step-no">01</p><h3 class="rp-step-title">自社を知る</h3><p class="rp-step-kind">自己理解</p><p class="rp-step-desc">会社が大切にしていること、強み、仕事や事業に込めた想い、これから目指す姿を言葉にします。</p></div>
-        <div class="rp-step"><p class="rp-step-no">02</p><h3 class="rp-step-title">一緒に働きたい人を描く</h3><p class="rp-step-kind">人材要件の設計</p><p class="rp-step-desc">経営・人事・現場それぞれが思う「一緒に働きたい人」を、聞き取りとアンケートで見える化します。任せたい仕事や期待する役割、入社後に目指してほしい姿を具体的な言葉にしていきます。</p></div>
-        <div class="rp-step"><p class="rp-step-no">03</p><h3 class="rp-step-title">重なるところを見つける</h3><p class="rp-step-kind">相互理解</p><p class="rp-step-desc">自社が大切にしていることと、来てほしい人が大切にしていることを考え、互いに重なるところを見つけます。その内容を、社内の共通言語にしていきます。</p></div>
-        <div class="rp-step"><p class="rp-step-no">04</p><h3 class="rp-step-title">迎え入れる準備をする</h3><p class="rp-step-kind">入社後の設計</p><p class="rp-step-desc">入社した人が自分らしく力を発揮できるように、入社後の育成やフォローのあり方を考えます。</p></div>
-        <div class="rp-step"><p class="rp-step-no">05</p><h3 class="rp-step-title">伝える内容をつくる</h3><p class="rp-step-kind">求人と採用ページ</p><p class="rp-step-desc">求人原稿、採用ページ、SNS。誰に、何を、どのように伝えるのかを考え、会社の魅力や想いを伝える内容を一緒につくります。掲載、応募者への連絡、選考の判断は、お客さまが行います。</p></div>
-        <div class="rp-step"><p class="rp-step-no">06</p><h3 class="rp-step-title">会って、互いを知る</h3><p class="rp-step-kind">面接の設計</p><p class="rp-step-desc">互いを理解するための面接の問いや面接記録表をつくり、面接官同士で確認する視点をそろえます。</p></div>
+      <p class="rp-lead dh-how"><strong>インタビューを通して、自社を知り、一緒に働きたい人を描く。</strong><br>お話をもとにたたき台をつくり、皆さんとすり合わせながら、自分たちの言葉に仕上げていきます。</p>
       </div>
-      <p class="rp-note">作成したものは、社内で見直しながら使い続けられるかたちでお渡しします。</p>
+      <div class="rp-steps">
+        <div class="rp-step"><p class="rp-step-no">01</p><h3 class="rp-step-title">自社を知る</h3><p class="rp-step-kind">自己理解</p><p class="rp-step-desc">会社が大切にしていること、強み、事業に込めた想い、これから目指す姿を言葉にします。</p></div>
+        <div class="rp-step"><p class="rp-step-no">02</p><h3 class="rp-step-title">一緒に働きたい人を描く</h3><p class="rp-step-kind">人材要件の設計</p><p class="rp-step-desc">経営・人事・現場が思う「一緒に働きたい人」を、聞き取りやアンケートで見える化します。任せたい仕事や期待する役割、入社後に目指す姿を具体化します。</p></div>
+        <div class="rp-step"><p class="rp-step-no">03</p><h3 class="rp-step-title">重なるところを見つける</h3><p class="rp-step-kind">相互理解</p><p class="rp-step-desc">会社と、一緒に働きたい人。それぞれが大切にしていることの重なりを見つけていきます。</p></div>
+        <div class="rp-step"><p class="rp-step-no">04</p><h3 class="rp-step-title">迎え入れる準備をする</h3><p class="rp-step-kind">入社後の設計</p><p class="rp-step-desc">入社した人が自分らしく力を発揮できるよう、育成やフォローのあり方を考えます。</p></div>
+        <div class="rp-step"><p class="rp-step-no">05</p><h3 class="rp-step-title">伝える内容をつくる</h3><p class="rp-step-kind">求人と採用ページ</p><p class="rp-step-desc">求人原稿、採用ページ、SNS。誰に、何を、どう伝えるのかを考え、会社の魅力や想いを伝える内容をつくります。</p></div>
+        <div class="rp-step"><p class="rp-step-no">06</p><h3 class="rp-step-title">会って、互いを知る</h3><p class="rp-step-kind">面接の設計</p><p class="rp-step-desc">面接の問いや面接記録表をつくり、面接官同士で確認する視点をそろえます。</p></div>
+      </div>
+      <p class="rp-note">作成したものは、社内で見直しながら使い続けられるかたちでお渡しします。<br>※求人の掲載、応募者への連絡、選考の判断は、お客さまが行います。</p>
       <svg class="c-separator" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="--sep:var(--color-white)"><path d="M0 80V64C240 22 480 0 720 0s480 22 720 64v16Z"/></svg>
     </section>
 
     <section class="rp-sec is-white" id="for">
+      <div class="dh-photo" style="--o:.24;--p:60% 30%" aria-hidden="true"><img src="/img/dh_for.webp" srcset="/img/dh_for-sm.webp 800w, /img/dh_for.webp 1400w" sizes="(max-width:767px) 100vw, 62vw" alt="" loading="lazy"></div>
             <h2 class="c-title is-wrap"><span class="c-title-en c-colorful">For</span><span class="c-title-ja">こんな会社に</span></h2>
       <p class="dots">…</p>
       <ul class="rp-for">
@@ -794,16 +906,18 @@ ul{list-style:none;margin:0;padding:0}
         <li>求人を出しているが、<br>思うような出会いにつながらない</li>
         <li>経営・人事・現場で、<br>求める人物像が異なっている</li>
         <li>自社の魅力や想いを、<br>うまく言葉にできていない</li>
-        <li>これからの会社の成長に向けて、<br>採用の準備をしておきたい</li>
+        <li>面接で何を確認し、<br>何を基準に判断するかが曖昧になっている</li>
+        <li>会社の成長に向けて、<br>採用の準備をしておきたい</li>
       </ul>
       <svg class="c-separator" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V64C240 22 480 0 720 0s480 22 720 64v16Z"/></svg>
     </section>
 
     <section class="rp-sec" id="flow">
+      <div class="dh-photo" style="--o:.42" aria-hidden="true"><img src="/img/dh_flow.webp" srcset="/img/dh_flow-sm.webp 800w, /img/dh_flow.webp 1200w" sizes="(max-width:767px) 100vw, 70vw" alt="" loading="lazy"></div>
       <h2 class="c-title is-wrap"><span class="c-title-en c-colorful">Flow</span><span class="c-title-ja">進め方</span></h2>
       <p class="dots">…</p>
       <p class="rp-key is-first">採用担当を、<br class="sp">ひとりにしない。</p>
-      <p class="rp-lead">採用を代わりに行うのではなく、会社の皆さんと一緒に考え、一緒につくる。<br class="pc">自分たちで採用を続けていけるように、伴走します。</p>
+      <p class="rp-lead">採用を代わりに行うのではなく、一緒に考え、一緒につくる。<br>自分たちで採用を続けていけるように、伴走します。</p>
       <ol class="rp-flow">
         <li><p class="rp-flow-no">STEP 1</p><p class="rp-flow-title">無料相談</p><p class="rp-flow-desc">現在の採用状況や課題、これから実現したいことを伺います。</p></li>
         <li><p class="rp-flow-no">STEP 2</p><p class="rp-flow-title">現状を知る</p><p class="rp-flow-desc">これまでの採用活動を一緒に振り返り、取り組む課題を整理します。</p></li>
@@ -817,16 +931,16 @@ ul{list-style:none;margin:0;padding:0}
         <div class="rp-price-box">
           <p class="rp-price-en">Monthly</p>
           <p class="rp-price-name">採用伴走支援</p>
-          <p class="rp-price-num">200,000円<small>／月（税別）</small></p>
-          <p class="rp-price-desc">3か月から<br>3か月総額 600,000円（税別）<br>週1回・90分（3か月で12回が目安）<br>オンラインを中心とした伴走支援<br>月1回の訪問（沖縄本島・交通費込み）<br>お渡しするものの例：<br>人材要件をまとめた言葉、求人原稿、面接の問いと面接記録表</p>
+          <p class="rp-price-num">200,000<span class="yen">円</span><small>／月（税別）</small></p>
+          <p class="rp-price-desc">3か月から<br>3か月総額 600,000円（税別）<br>週1回・90分（3か月で12回が目安）<br>オンラインを中心とした伴走支援<br>月1回の訪問（沖縄本島・交通費込み）<br>お渡しするものの例：<br>人材要件をまとめたシート、求人原稿、面接の質問項目、面接記録表</p>
         </div>
         <div class="rp-price-box">
           <p class="rp-price-en">Single</p>
           <p class="rp-price-name">単発支援</p>
           <ul class="rp-price-list">
-            <li>面接設計・<br class="sp">面接記録表の作成<b>50,000円</b></li>
-            <li>面接官トレーニング<b>30,000円</b></li>
-            <li>採用ページ用の<br class="sp">写真撮影<b>30,000円</b></li>
+            <li>面接設計・<br class="sp">面接記録表の作成<b>50,000<span class="yen">円</span></b></li>
+            <li>面接官トレーニング<b>30,000<span class="yen">円</span></b></li>
+            <li>採用ページ用の<br class="sp">写真撮影<b>30,000<span class="yen">円</span></b></li>
           </ul>
         </div>
       </div>
@@ -846,7 +960,7 @@ ul{list-style:none;margin:0;padding:0}
 <div class="footer-sep" aria-hidden="true"><svg class="c-separator" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 80V64C240 22 480 0 720 0s480 22 720 64v16Z"/></svg></div>
 <footer class="l-footer" id="contact">
   <h2 class="c-title"><span class="c-title-en c-colorful">Contact</span><span class="c-title-ja">お問い合わせ</span></h2>
-  <p class="consult-note">無料相談は60分。オンラインまたは訪問（沖縄本島）で伺います。<br class="pc">通常2営業日以内にお返事します。相談だけで終わっても構いません。<br>ご相談には、代表の奥平が伺います。<a href="/#founder">代表について →</a></p>
+  <p class="consult-note">無料相談は60分。オンラインまたは訪問（沖縄本島）で伺います。<br class="pc">通常2営業日以内にお返事します。ご相談だけでも歓迎します。<br>ご相談には、代表の奥平が伺います。<a href="/#founder">代表について →</a></p>
   <div class="l-footer-contact">
     <a class="l-footer-contact-item" href="https://forms.office.com/r/GCkGUij28E" target="_blank" rel="noopener">
       <span class="l-footer-contact-en">Free Consultation</span>
